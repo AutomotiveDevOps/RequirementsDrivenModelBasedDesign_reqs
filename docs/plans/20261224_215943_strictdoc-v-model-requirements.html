@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>strictdoc-v-model-requirements</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">strictdoc-v-model-requirements</h1>
+</header>
+<h1 id="strictdoc-v-model-requirements-from-the-devkit-design">StrictDoc
+V-model requirements from the DEVKIT design</h1>
+<h2 id="rule-compliance-before-build">Rule compliance before Build</h2>
+<p>Follow every rule under <code>.cursor/rules/</code>. Build does not
+start until the approved plan is on disk.</p>
+<ul>
+<li>Save this plan at the project root as
+<code>plans/&lt;YYYYMMDD_HHMMSS&gt;_strictdoc-v-model-requirements.md</code>.
+The timestamp is local time when the file is first saved. Later edits
+and TODO checkoffs stay in that same file.</li>
+<li>Convert the saved plan 1:1 to
+<code>docs/plans/&lt;same-stem&gt;.html</code> and add or refresh the
+entry in <code>docs/plans/index.html</code>. Regenerate that HTML after
+every later plan edit, including TODO checkoffs. Do not hand-edit the
+HTML.</li>
+<li>Commit the new plan file alone, before any implementation commit.
+Track <code>plans/</code> in git. Do not add <code>plans/</code> to
+<code>.gitignore</code>.</li>
+<li>After each later edit, stage and commit that file before the next
+edit. One file per commit unless <code>git/commit-atomicity.mdc</code>
+names an exception. A TODO checkoff goes in the same commit as the
+change that completes that TODO.</li>
+<li>Commit messages use the ISO 26262 template in
+<code>commit-template.mdc</code>. This repository is the requirements
+tree, so include <code>Requirements:</code> on every commit. Use
+<code>Requirements: N/A</code> until a commit specifies, implements, or
+verifies a requirement ID.</li>
+<li>Configure git <code>user.name</code> as
+<code>"$(whoami) | Cursor.sh | Grok 4.7"</code> and
+<code>user.email</code> as <code>"$(whoami)@$(hostname).local"</code>
+before committing.</li>
+<li>Push after each commit because remote <code>origin</code>
+exists.</li>
+<li>This repository is the requirements set. It will be checked out as a
+submodule at <code>reqs/</code> in the development project. StrictDoc
+sources therefore live at this repo root (<code>srs/</code>,
+<code>sss/</code>, <code>sdd/</code>, <code>irs/</code>,
+<code>tp/</code>, <code>td/</code>, <code>ocd/</code>), not under a
+nested <code>reqs/</code> folder. Generated StrictDoc HTML goes under
+this repo’s <code>docs/</code>. Requirement UIDs use MIL-STD-498 series
+IDs. Titles stay English. Body fields contain English then German.</li>
+<li>Use strictdoc-mcp for StrictDoc operations when the server is
+available.</li>
+<li>Do not modify <code>third-party/simulink_DEVKIT-MPC5744P</code>.
+Leave the already staged submodule addition for the user unless a later
+instruction says to commit it.</li>
+</ul>
+<h2 id="decisions-already-taken">Decisions already taken</h2>
+<ul>
+<li>Safety: <strong>QM</strong>. ISO 26262 process and V-model work
+products, no ASIL claim. Matches <a
+href="docs/design/index.html">docs/design/index.html</a> Rev 0.2.</li>
+<li>Behavior: design-spec I/O, XCP, FreeRTOS, RGB, and bring-up tests
+stay normative.</li>
+<li>Blocks: every Simulink hardware/board block shall come from the Path
+A library in the submodule <a
+href="third-party/simulink_DEVKIT-MPC5744P">third-party/simulink_DEVKIT-MPC5744P</a>
+(<code>devkit_MPC5744P_tlc</code>). Path B
+(<code>devkit_MPC5744P_coder</code>) is out of scope.</li>
+<li>Target: accept the library <strong>GRT</strong> system target
+<code>devkit_MPC5744P_tlc.tlc</code>. Do not require ERT or Simulink
+PIL.</li>
+<li>Exclusions stay: SPI, I2C, DMA, DMAMUX, destructive flash, fault
+injection. Library SPI/eDMA/SENT/LIN blocks shall not be used unless a
+later requirement needs them.</li>
+<li>Deliverables: each accepted build shall produce <code>.elf</code>,
+<code>.hex</code>, <code>.a2l</code>, and <code>.dbc</code>.</li>
+<li>This Build writes requirements and test documents only. It does not
+implement firmware.</li>
+<li>Layout: document-type folders at the repository root so the parent
+development project sees <code>reqs/srs/SRS001.sdoc</code>, not
+<code>reqs/reqs/srs/SRS001.sdoc</code>.</li>
+</ul>
+<h2 id="source-facts-that-shape-the-set">Source facts that shape the
+set</h2>
+<p>Design spec section 2 lists ARCH/IO/XCP/RT/ALG/RGB/SAFE items.
+Project rules require MIL-STD-498 IDs (<code>SRS001</code>,
+<code>SSS001</code>, …) for system-level requirements. Design IDs stay
+as source tags in comments, not as UIDs.</p>
+<p>Conflicts to record as derived requirements, not silent rewrites:</p>
+<ul>
+<li>Spec ARCH-002 says ERT; library target is GRT. Hybrid decision:
+GRT.</li>
+<li>Spec asks for MIL/SIL/PIL; library dropped Embedded Coder PIL/SIL.
+Verify with host simulation, generated-code host checks, and target
+tests.</li>
+<li>Spec names eight application tasks. Library FreeRTOS runtime is one
+task per model rate. Requirements shall keep the spec periods,
+priorities intent, absolute release, and deadline reporting, and shall
+allocate them onto the library runtime plus any extra application tasks
+the spec still needs (XCP event task, diagnostics).</li>
+<li>Spec compare outputs: library has <code>etimer_pwm</code> and
+<code>etimer_capture</code>, no dedicated compare block. SDD shall map
+COMPARE0/COMPARE1 onto library eTimer PWM/output capability after pin
+review.</li>
+<li>Spec four trace GPIOs: library has <code>digital_output</code>.
+Trace shall use those blocks or a documented HAL hook that still uses
+library GPIO, with disabled/application/scheduler modes.</li>
+<li>Spec XCP IDs CRO <code>0x555</code> / CRM <code>0x556</code> and
+heartbeat <code>0x100</code>. Library examples often use
+<code>0x7E0</code>/<code>0x7E1</code>. This project shall require the
+design IDs.</li>
+<li><a href="docs/design/pins.csv">docs/design/pins.csv</a> is
+provisional. Pin requirements shall require schematic verification
+before wiring tests.</li>
+<li>Quantitative PWM/ADC/timing tolerances are TBD in the spec. Test
+descriptions shall name the measurement and leave the numeric budget as
+an open verification parameter until clock and ADC data are
+recorded.</li>
+</ul>
+<h2 id="document-set">Document set</h2>
+<p>This repository is the requirements submodule. Document-type folders
+sit at the repository root. When the development project checks this
+repo out at <code>reqs/</code>, sources appear as
+<code>reqs/srs/SRS001.sdoc</code>. Do not create a nested
+<code>reqs/</code> directory in this repo.</p>
+<p>StrictDoc HTML for this standalone repo goes under
+<code>docs/</code>. Keep <a href="docs/design/">docs/design/</a>
+unchanged. Add <code>strictdoc.toml</code> with
+<code>html_root = "docs"</code>. The parent development project may
+later publish the same sources under its own
+<code>docs/reqs/</code>.</p>
+<pre class="mermaid"><code>flowchart TB
+  designSpec[docs/design Rev 0.2]
+  ocd[OCD001 Item definition]
+  srs[SRS001 System requirements]
+  irs[IRS001 Interfaces]
+  sss[SSS001 Software requirements]
+  sdd[SDD001 Software design]
+  tp[TP001 Verification plan]
+  tdUnit[TD001 Host and unit tests]
+  tdInt[TD002 Integration tests]
+  tdTgt[TD003 Target bring-up tests]
+  tdAcc[TD004 Deliverable acceptance]
+  designSpec --&gt; ocd --&gt; srs
+  srs --&gt; irs
+  srs --&gt; sss --&gt; sdd
+  srs --&gt; tp
+  sss --&gt; tp
+  tp --&gt; tdUnit --&gt; tdInt --&gt; tdTgt --&gt; tdAcc</code></pre>
+<p>Files to add at the repository root:</p>
+<ul>
+<li><code>ocd/OCD001.sdoc</code> — QM item definition: DEVKIT-MPC5744P
+Rev E, single e200 core, J-header I/O, XCP host, no vehicle item, no
+ASIL.</li>
+<li><code>srs/SRS001.sdoc</code> — system requirements covering ARCH,
+IO, XCP, RT, ALG, RGB, SAFE, deliverables, TLC-library-only blocks, GRT
+target, SPI/DMA exclusions.</li>
+<li><code>irs/IRS001.sdoc</code> — pin table from <code>pins.csv</code>,
+CAN0/CAN1, UART, XCP CRO/CRM, A2L, DBC, OpenSDA flash of HEX.</li>
+<li><code>sss/SSS001.sdoc</code> — software requirements: FreeRTOS,
+library S-Function/TLC blocks, host mock (no MCU registers), generated
+code does not own an independent scheduler beyond the library runtime
+contract, A2L from ELF, DBC generation, range-checked calibrations.</li>
+<li><code>sdd/SDD001.sdoc</code> — allocation of each design function to
+a named <code>devkit_MPC5744P_tlc</code> block, sample times, XCP
+measurements/calibrations from spec tables, task/rate mapping.</li>
+<li><code>tp/TP001.sdoc</code> — V-model verification plan: inspection,
+host, integration, target, acceptance; evidence list (firmware hash,
+calibration snapshot, analyzer, CAN log, A2L, DBC, HEX).</li>
+<li><code>td/TD001.sdoc</code> — host/unit checks: library block usage,
+host simulation, calibration bounds, A2L vs ELF.</li>
+<li><code>td/TD002.sdoc</code> — integration: generated code, FreeRTOS
+rates, XCP polling/DAQ, DBC vs CAN IDs, HEX vs ELF image.</li>
+<li><code>td/TD003.sdoc</code> — target tests from spec section 9: pin
+review, PWM, capture loopback, GPIO 16 patterns, ADC, UART, CAN,
+scheduling traces, watchdog, RGB.</li>
+<li><code>td/TD004.sdoc</code> — acceptance that the four artifacts
+exist, match, and flash/load.</li>
+</ul>
+<p>Each requirement: English <code>TITLE</code>;
+<code>STATEMENT</code>/<code>RATIONALE</code>/<code>COMMENT</code>
+English then German; <code>RELATIONS</code> Parent for V-model trace;
+verification method in COMMENT. Test nodes parent to the requirements
+they check.</p>
+<p>ID scheme: <code>OCD001</code>, <code>SRS001</code>… or sectioned
+<code>SRS001</code> with child UIDs <code>SRS001-01</code> only if
+needed. Prefer sequential MIL-STD-498 IDs across each document
+(<code>SRS001</code>, <code>SRS002</code>, …) as in the project rule
+examples.</p>
+<h2 id="authoring-and-publish-steps">Authoring and publish steps</h2>
+<ol type="1">
+<li>Save the plan to <code>plans/</code>, generate
+<code>docs/plans/</code> HTML and the plans index, commit the plan file
+alone, then push.</li>
+<li>Add <code>strictdoc.toml</code> and the top-level document files
+(<code>ocd/</code>, <code>srs/</code>, <code>irs/</code>,
+<code>sss/</code>, <code>sdd/</code>, <code>tp/</code>,
+<code>td/</code>). One file per commit. Check off the matching plan TODO
+in that same commit when the TODO is complete, then regenerate the plan
+HTML.</li>
+<li>Write documents in V-model order: OCD, SRS, IRS, SSS, SDD, TP, then
+TD001–TD004.</li>
+<li>Export HTML with strictdoc-mcp <code>strictdoc_export</code> into
+<code>docs/</code>, without touching <code>docs/design/</code>.</li>
+<li>Confirm every SRS/SSS/IRS item has at least one TP/TD child, and
+every TD parents a requirement.</li>
+<li>Do not modify the third-party submodule contents.</li>
+</ol>
+<h2 id="questions-for-you">Questions for you</h2>
+<p>Recommended defaults are in brackets. Reply with changes, or accept
+the plan to use the defaults.</p>
+<ol type="1">
+<li>Confirm this Build is <strong>requirements and test documents
+only</strong>, with no firmware, models, or Makefile in this repo.
+[Yes]</li>
+<li>Keep Path B / System objects <strong>forbidden</strong>, even though
+they exist in the submodule. [Yes]</li>
+<li>Pin allocation: write <code>pins.csv</code> into IRS as
+<strong>provisional</strong>, and make schematic/QSG verification a gate
+before target wiring tests. [Yes]</li>
+<li>Missing numeric tolerances (PWM error, ADC error, jitter): record
+the measurement method now and leave the pass/fail number as an
+<strong>open parameter</strong> until clock/ADC data exist. [Yes]</li>
+<li>COMPARE0/COMPARE1: map to library <strong>eTimer PWM</strong> blocks
+on PA7/PA8 unless pin review finds a better library block. [Yes]</li>
+<li>Trace GPIOs: implement with library <strong>digital_output</strong>
+on PF4–PF7, modes disabled/application/scheduler. [Yes]</li>
+<li>FreeRTOS: keep spec periods (1/5/10/20/100/1000 ms) as model rates,
+and add extra tasks only where the library runtime cannot host XCP event
+handling or diagnostics. [Yes]</li>
+<li>XCP IDs: <strong>must</strong> be CRO 0x555, CRM/DTO 0x556,
+heartbeat 0x100, even if library examples use other IDs. [Yes]</li>
+<li>DBC: generate from the same CAN map as the firmware (heartbeat, XCP
+CRO/DTO, CAN1 application frames) and fail acceptance if DBC IDs
+disagree with IRS. [Yes]</li>
+<li>Dual language: English titles, English then German bodies, per
+project rule. [Yes]</li>
+<li>HTML: publish StrictDoc at <code>docs/index.html</code> in this
+requirements repo and leave <code>docs/design/</code> as the design
+archive. The parent development project can republish under
+<code>docs/reqs/</code> after the submodule is added. [Yes]</li>
+<li>Sources stay at this repo root (<code>srs/</code>,
+<code>sss/</code>, …) because this repo will be the <code>reqs/</code>
+submodule. [Yes]</li>
+<li>Watchdog timeout, RGB LED polarity, and onboard switch pads: keep as
+<strong>open issues</strong> copied from spec section 10, with tests
+that cannot pass until those values are confirmed. [Yes]</li>
+<li>MATLAB/toolchain versions: require them to be <strong>pinned in
+SSS</strong> before implementation, without inventing version numbers
+now. [Yes]</li>
+<li>Test documents: StrictDoc TP/TD only in this Build; no executable
+MATLAB/C tests yet. [Yes]</li>
+</ol>
+<h2 id="out-of-scope">Out of scope</h2>
+<ul>
+<li>Firmware, Simulink models, HAL, or flashing</li>
+<li>Editing <code>third-party/simulink_DEVKIT-MPC5744P</code></li>
+<li>Claiming ASIL or ISO 26262 certification</li>
+<li>Using SPI, I2C, eDMA, SENT, or LIN for this application</li>
+<li>Creating a nested <code>reqs/</code> folder in this repository</li>
+<li>Adding this repository as a submodule of the development project
+(that happens in the parent repo)</li>
+</ul>
+<h2 id="todo">TODO</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Save this plan to
+<code>plans/</code> with a timestamped kebab-case name, convert it 1:1
+to <code>docs/plans/</code>, update <code>docs/plans/index.html</code>,
+and commit only the plan file before any other project
+change</label></li>
+<li><label><input type="checkbox" />Add <code>strictdoc.toml</code> and
+top-level document folders (<code>srs/</code>, <code>sss/</code>,
+<code>sdd/</code>, <code>irs/</code>, <code>tp/</code>,
+<code>td/</code>, <code>ocd/</code>); keep <code>docs/design</code>
+unchanged</label></li>
+<li><label><input type="checkbox" />Write OCD001 item definition and SRS
+system requirements from the design spec, QM, library, and four
+deliverables</label></li>
+<li><label><input type="checkbox" />Write IRS interfaces, SSS software
+requirements, and SDD allocation onto <code>devkit_MPC5744P_tlc</code>
+blocks</label></li>
+<li><label><input type="checkbox" />Write TP001 and TD001-TD004 covering
+host, integration, target bring-up, and elf/hex/a2l/dbc
+acceptance</label></li>
+<li><label><input type="checkbox" />Export StrictDoc HTML under
+<code>docs/</code> and confirm bidirectional requirement-to-test
+trace</label></li>
+</ul>
+</body>
+</html>
