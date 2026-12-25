@@ -1,0 +1,187 @@
+[DOCUMENT]
+TITLE: OCD001 DEVKIT-MPC5744P Item Definition
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+This Operational Concept Document is the QM item definition for the DEVKIT-MPC5744P FreeRTOS I/O and XCP benchmark. Source: docs/design/index.html Rev 0.2. This repository is the requirements set and will be checked out as reqs/ in the development project.
+
+Dieses Operational Concept Document ist die QM-Item-Definition fuer das DEVKIT-MPC5744P FreeRTOS I/O- und XCP-Benchmark. Quelle: docs/design/index.html Rev 0.2. Dieses Repository ist der Anforderungssatz und wird im Entwicklungsprojekt als reqs/ ausgecheckt.
+<<<
+
+[[SECTION]]
+TITLE: Item and scope
+
+[REQUIREMENT]
+UID: OCD001
+STATUS: Draft
+TITLE: Item identification
+STATEMENT: >>>
+The item shall be the concurrent I/O, measurement, calibration, and real-time benchmark application on NXP DEVKIT-MPC5744P Rev E. The item shall run on a single logical e200 execution core.
+
+Das Item muss die Anwendung fuer gleichzeitige Ein-/Ausgabe, Messung, Kalibrierung und Echtzeit-Benchmark auf dem NXP DEVKIT-MPC5744P Rev E sein. Das Item muss auf einem einzelnen logischen e200-Ausfuehrungskern laufen.
+<<<
+RATIONALE: >>>
+ISO 26262-3 item definition needs a named item, even at QM. Design section 1 defines this scope.
+
+Die Item-Definition nach ISO 26262-3 braucht ein benanntes Item, auch bei QM. Abschnitt 1 des Designs legt diesen Umfang fest.
+<<<
+COMMENT: >>>
+Source tag: design section 1. Verification: inspection of this document and SRS001.
+ASIL: QM. No safety certification claim is made.
+
+Quellkennzeichen: Design Abschnitt 1. Verifikation: Inspektion dieses Dokuments und SRS001.
+ASIL: QM. Es wird keine Sicherheitszertifizierung beansprucht.
+<<<
+
+[REQUIREMENT]
+UID: OCD002
+STATUS: Draft
+TITLE: External interfaces on J headers
+STATEMENT: >>>
+All external signals of the item shall be accessible on the board J headers. Onboard potentiometer, RGB LED, and user switches are the only allowed exceptions.
+
+Alle externen Signale des Items muessen an den J-Stiftleisten der Platine zugaenglich sein. Das Onboard-Potentiometer, die RGB-LED und die Benutzerschalter sind die einzigen zulaessigen Ausnahmen.
+<<<
+RATIONALE: >>>
+Bring-up and logic-analyzer tests need accessible pins. Design section 1 states this constraint.
+
+Bring-up- und Logikanalysator-Tests brauchen zugaengliche Pins. Design Abschnitt 1 nennt diese Randbedingung.
+<<<
+COMMENT: >>>
+Verification: inspection of IRS pin allocation and schematic review.
+RELATIONS parent: OCD001.
+
+Verifikation: Inspektion der IRS-Pinbelegung und Schematic-Review.
+RELATIONS parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[REQUIREMENT]
+UID: OCD003
+STATUS: Draft
+TITLE: Excluded functions
+STATEMENT: >>>
+The item shall exclude SPI, I2C, DMA, DMAMUX, destructive flash use, and fault injection.
+
+Das Item muss SPI, I2C, DMA, DMAMUX, zerstoerende Flash-Nutzung und Fehlerinjektion ausschliessen.
+<<<
+RATIONALE: >>>
+Design section 1 excludes these functions. Library blocks for SPI, eDMA, SENT, and LIN shall not be used for this item unless a later requirement adds them.
+
+Design Abschnitt 1 schliesst diese Funktionen aus. Bibliotheksbloecke fuer SPI, eDMA, SENT und LIN duerfen fuer dieses Item nicht verwendet werden, sofern eine spaetere Anforderung sie nicht hinzufuegt.
+<<<
+COMMENT: >>>
+Verification: inspection of the Simulink model and generated source.
+RELATIONS parent: OCD001.
+
+Verifikation: Inspektion des Simulink-Modells und des erzeugten Quellcodes.
+RELATIONS parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[REQUIREMENT]
+UID: OCD004
+STATUS: Draft
+TITLE: QM classification
+STATEMENT: >>>
+The item shall be developed as QM under ISO 26262:2018 process work products and a V-model. The development shall not claim ASIL A, B, C, or D, and shall not claim ISO 26262 certification.
+
+Das Item muss als QM nach dem Prozess und den Arbeitsprodukten von ISO 26262:2018 und einem V-Modell entwickelt werden. Die Entwicklung darf ASIL A, B, C oder D nicht beanspruchen und darf keine ISO-26262-Zertifizierung beanspruchen.
+<<<
+RATIONALE: >>>
+The design specification states that no ASIL or safety-certification claim is made. The user selected QM.
+
+Die Designspezifikation stellt fest, dass kein ASIL- oder Sicherheitszertifizierungsanspruch erhoben wird. Der Benutzer hat QM gewaehlt.
+<<<
+COMMENT: >>>
+Verification: inspection of this OCD and the safety classification recorded in SRS.
+RELATIONS parent: OCD001.
+
+Verifikation: Inspektion dieses OCD und der in der SRS festgehaltenen Sicherheitsklassifikation.
+RELATIONS parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[REQUIREMENT]
+UID: OCD005
+STATUS: Draft
+TITLE: Host calibration interface
+STATEMENT: >>>
+A Linux host shall connect to the item over classical CAN for XCP measurement and calibration, and shall observe the heartbeat frame.
+
+Ein Linux-Host muss sich ueber Classical CAN mit dem Item fuer XCP-Messung und -Kalibrierung verbinden und den Heartbeat-Frame beobachten.
+<<<
+RATIONALE: >>>
+Design Figure 1 places pyXCP / SocketCAN on the host and FlexCAN0 on the target.
+
+Design Abbildung 1 platziert pyXCP / SocketCAN auf dem Host und FlexCAN0 auf dem Ziel.
+<<<
+COMMENT: >>>
+Verification: host protocol test in TD003.
+RELATIONS parent: OCD001.
+
+Verifikation: Host-Protokolltest in TD003.
+RELATIONS parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[REQUIREMENT]
+UID: OCD006
+STATUS: Draft
+TITLE: Build deliverables
+STATEMENT: >>>
+Each accepted build of the item shall produce an ELF file, an Intel HEX file, an A2L file, and a DBC file.
+
+Jeder akzeptierte Build des Items muss eine ELF-Datei, eine Intel-HEX-Datei, eine A2L-Datei und eine DBC-Datei erzeugen.
+<<<
+RATIONALE: >>>
+The user required .elf, .hex, .a2l, and .dbc as full deliverables. The design already required A2L from the linked ELF. HEX is the flash image. DBC describes the CAN map.
+
+Der Benutzer forderte .elf, .hex, .a2l und .dbc als vollstaendige Liefergegenstaende. Das Design forderte bereits A2L aus dem gelinkten ELF. HEX ist das Flash-Abbild. DBC beschreibt die CAN-Abbildung.
+<<<
+COMMENT: >>>
+Verification: TD004 deliverable acceptance.
+RELATIONS parent: OCD001.
+
+Verifikation: TD004 Liefergegenstand-Abnahme.
+RELATIONS parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[REQUIREMENT]
+UID: OCD007
+STATUS: Draft
+TITLE: Path A TLC library
+STATEMENT: >>>
+Every Simulink hardware and board block of the item shall come from the Path A library devkit_MPC5744P_tlc in third-party/simulink_DEVKIT-MPC5744P. Path B System-object blocks shall not be used.
+
+Jeder Simulink-Hardware- und Board-Block des Items muss aus der Path-A-Bibliothek devkit_MPC5744P_tlc in third-party/simulink_DEVKIT-MPC5744P stammen. Path-B-System-Object-Bloecke duerfen nicht verwendet werden.
+<<<
+RATIONALE: >>>
+The user required the TLC library for all blocks. The design forbids MATLAB System Object backends.
+
+Der Benutzer forderte die TLC-Bibliothek fuer alle Bloecke. Das Design verbietet MATLAB-System-Object-Backends.
+<<<
+COMMENT: >>>
+Verification: inspection of the block library and generated source.
+RELATIONS parent: OCD001.
+
+Verifikation: Inspektion der Blockbibliothek und des erzeugten Quellcodes.
+RELATIONS parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[/SECTION]
