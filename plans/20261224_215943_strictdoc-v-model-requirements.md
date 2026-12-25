@@ -129,5 +129,5 @@ Recommended defaults are in brackets. Reply with changes, or accept the plan to 
 - [x] Add `strictdoc.toml` and top-level document folders (`srs/`, `sss/`, `sdd/`, `irs/`, `tp/`, `td/`, `ocd/`); keep `docs/design` unchanged
 - [x] Write OCD001 item definition and SRS system requirements from the design spec, QM, library, and four deliverables
 - [x] Write IRS interfaces, SSS software requirements, and SDD allocation onto `devkit_MPC5744P_tlc` blocks
-- [ ] Write TP001 and TD001-TD004 covering host, integration, target bring-up, and elf/hex/a2l/dbc acceptance
+- [x] Write TP001 and TD001-TD004 covering host, integration, target bring-up, and elf/hex/a2l/dbc acceptance
 - [ ] Export StrictDoc HTML under `docs/` and confirm bidirectional requirement-to-test trace
