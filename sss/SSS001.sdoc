@@ -150,7 +150,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SRS013
 
-[/SECTION]
+[[/SECTION]]
 
 [[SECTION]]
 TITLE: Rates algorithms XCP and tools
@@ -339,4 +339,4 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SRS019
 
-[/SECTION]
+[[/SECTION]]
