@@ -1,0 +1,107 @@
+[DOCUMENT]
+TITLE: TP001 DEVKIT-MPC5744P Verification Plan
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+This verification plan is the V-model right side for the QM item. Tests are specified in TD001 host and unit, TD002 integration, TD003 target bring-up, and TD004 deliverable acceptance. Numeric PWM, ADC, jitter, RGB polarity, watchdog timeout, and switch-pad values remain open until recorded. Target wiring tests wait for the IRS002 pin-review gate.
+
+Dieser Verifikationsplan ist die rechte V-Modell-Seite fuer das QM-Item. Tests sind in TD001 Host und Unit, TD002 Integration, TD003 Ziel-Bring-up und TD004 Liefergegenstand-Abnahme spezifiziert. Numerische PWM-, ADC-, Jitter-, RGB-Polaritaets-, Watchdog-Timeout- und Schalter-Pad-Werte bleiben offen, bis sie erfasst sind. Ziel-Verdrahtungstests warten auf das Pin-Review-Gate IRS002.
+<<<
+
+[[SECTION]]
+TITLE: Strategy and evidence
+
+[REQUIREMENT]
+UID: TP001
+STATUS: Draft
+TITLE: V-model verification levels
+STATEMENT: >>>
+Verification shall execute host and unit checks, then integration checks, then target bring-up, then deliverable acceptance. A later level shall not be accepted while an earlier required level is failed or blocked, except host checks that do not need the board.
+
+Die Verifikation muss Host- und Unit-Pruefungen, dann Integrationspruefungen, dann Ziel-Bring-up, dann Liefergegenstand-Abnahme ausfuehren. Eine spaetere Stufe darf nicht akzeptiert werden, solange eine fruehere erforderliche Stufe fehlgeschlagen oder blockiert ist, ausgenommen Host-Pruefungen, die die Platine nicht brauchen.
+<<<
+RATIONALE: >>>
+SRS018 requires V-model verification.
+
+SRS018 fordert V-Modell-Verifikation.
+<<<
+COMMENT: >>>
+Verification: inspection of TD execution records. Parent: SRS018.
+
+Verifikation: Inspektion der TD-Ausfuehrungsprotokolle. Parent: SRS018.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS018
+
+[REQUIREMENT]
+UID: TP002
+STATUS: Draft
+TITLE: Required evidence
+STATEMENT: >>>
+Each target acceptance run shall record firmware hash, calibration snapshot, analyzer capture, CAN log, A2L, DBC, HEX, and test results.
+
+Jeder Ziel-Abnahmelauf muss Firmware-Hash, Kalibrier-Snapshot, Analysator-Aufzeichnung, CAN-Log, A2L, DBC, HEX und Testergebnisse erfassen.
+<<<
+RATIONALE: >>>
+Design section 9.
+
+Design Abschnitt 9.
+<<<
+COMMENT: >>>
+Verification: inspection of the evidence pack. Parent: SRS018.
+
+Verifikation: Inspektion des Nachweisepakets. Parent: SRS018.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS018
+
+[REQUIREMENT]
+UID: TP003
+STATUS: Draft
+TITLE: Open parameter handling
+STATEMENT: >>>
+A test whose pass criterion depends on an open parameter shall be marked BLOCKED until that parameter is recorded. The test shall still name the measurement method.
+
+Ein Test, dessen Bestehenskriterium von einem offenen Parameter abhaengt, muss als BLOCKED markiert werden, bis dieser Parameter erfasst ist. Der Test muss die Messmethode weiterhin nennen.
+<<<
+RATIONALE: >>>
+Design section 9 requires quantitative tolerances before acceptance. Those numbers are not yet known.
+
+Design Abschnitt 9 fordert quantitative Toleranzen vor der Abnahme. Diese Zahlen sind noch nicht bekannt.
+<<<
+COMMENT: >>>
+Verification: inspection of TD open-parameter notes. Parent: SRS018.
+
+Verifikation: Inspektion der TD-Hinweise zu offenen Parametern. Parent: SRS018.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS018
+
+[REQUIREMENT]
+UID: TP004
+STATUS: Draft
+TITLE: Bidirectional trace
+STATEMENT: >>>
+Every OCD, SRS, IRS, SSS, and SDD requirement shall be the parent of at least one TP or TD item. Every TD item shall name the requirements it verifies.
+
+Jede OCD-, SRS-, IRS-, SSS- und SDD-Anforderung muss Parent mindestens eines TP- oder TD-Eintrags sein. Jeder TD-Eintrag muss die Anforderungen nennen, die er verifiziert.
+<<<
+RATIONALE: >>>
+ISO 26262 bidirectional traceability at QM.
+
+ISO-26262-bidirektionale Rueckverfolgbarkeit bei QM.
+<<<
+COMMENT: >>>
+Verification: StrictDoc traceability matrix. Parent: SRS018.
+
+Verifikation: StrictDoc-Traceability-Matrix. Parent: SRS018.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS018
+
+[/SECTION]
