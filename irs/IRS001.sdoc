@@ -58,7 +58,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SRS005
 
-[/SECTION]
+[[/SECTION]]
 
 [[SECTION]]
 TITLE: CAN UART and XCP
@@ -178,7 +178,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SRS011
 
-[/SECTION]
+[[/SECTION]]
 
 [[SECTION]]
 TITLE: Calibration measurement and deliverable interfaces
@@ -298,4 +298,4 @@ RELATIONS:
 - TYPE: Parent
   VALUE: SRS011
 
-[/SECTION]
+[[/SECTION]]
