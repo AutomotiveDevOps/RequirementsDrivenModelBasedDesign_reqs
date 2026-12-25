@@ -2,3 +2,6 @@
 	path = .rules
 	url = https://github.com/dapperfu/agentic-rules.git
 	branch = req-iso26262
+[submodule "third-party/simulink_DEVKIT-MPC5744P"]
+	path = third-party/simulink_DEVKIT-MPC5744P
+	url = https://github.com/dapperfu/simulink_DEVKIT-MPC5744P.git
