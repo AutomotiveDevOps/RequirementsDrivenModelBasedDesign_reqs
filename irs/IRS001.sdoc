@@ -1,0 +1,301 @@
+[DOCUMENT]
+TITLE: IRS001 DEVKIT-MPC5744P Interface Requirements
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+This Interface Requirements Specification defines pin, CAN, UART, XCP, A2L, DBC, and flash interfaces. Pin data come from docs/design/pins.csv and are provisional until schematic verification.
+
+Diese Interface Requirements Specification definiert Pin-, CAN-, UART-, XCP-, A2L-, DBC- und Flash-Schnittstellen. Die Pin-Daten stammen aus docs/design/pins.csv und sind vorlaeufig, bis das Schematic verifiziert ist.
+<<<
+
+[[SECTION]]
+TITLE: Connector allocation
+
+[REQUIREMENT]
+UID: IRS001
+STATUS: Draft
+TITLE: Provisional Rev E J pin map
+STATEMENT: >>>
+The item shall use this provisional connector allocation until each pad, mux selector, direction, ground, and onboard connection is verified against the NXP Rev E schematic and quick start guide: PWM0 J1-05 PD10 FlexPWM0_A0 out 1000 Hz; PWM1 J2-09 PC7 FlexPWM0_A1 out 2000 Hz; PWM2 J1-13 PG3 FlexPWM0_A2 out 3000 Hz; PWM3 J4-14 PG6 FlexPWM0_A3 out 4000 Hz; CAP0 J5-01 PA0 eTimer0_0 in; CAP1 J5-03 PA1 eTimer0_1 in; COMPARE0 J1-10 PA7 eTimer2_3 out 100 Hz; COMPARE1 J1-12 PA8 eTimer2_4 out 200 Hz; TRACE_ADC J6-01 PF4 GPIO out; TRACE_CONTROL J6-02 PF5 GPIO out; TRACE_SLOW J6-03 PF6 GPIO out; TRACE_XCP J6-04 PF7 GPIO out; GPIO_IN0 J1-14 PE7 GPIO in; GPIO_IN1 J4-02 PE0 GPIO in; GPIO_IN2 J4-04 PE6 GPIO in; GPIO_IN3 J4-08 PE2 GPIO in; GPIO_OUT0 J5-02 PD5 GPIO out; GPIO_OUT1 J5-04 PD6 GPIO out; GPIO_OUT2 J5-06 PD7 GPIO out; GPIO_OUT3 J5-08 PD8 GPIO out; ADC_EXT0 J4-01 PB8 ADC0_1 in; ADC_EXT1 J4-03 PB12 ADC0_14 in; UART_TX J3-14 PF14 LIN1_TXD out; UART_RX J3-16 PF15 LIN1_RXD in; CAN0_TX J6-15 PB0 CAN0_TXD out; CAN0_RX J6-13 PB1 CAN0_RXD in; CAN1_TX J5-15 PA14 CAN1_TXD out; CAN1_RX J5-13 PA15 CAN1_RXD in; GND J6-12 GND reference. Onboard POT PE12 / ADC1_AN6 is provisional. RGB and user switch pads shall be confirmed from the schematic. CAN TX/RX are logic signals, not CANH/CANL.
+
+Das Item muss diese vorlaeufige Steckerbelegung verwenden, bis jedes Pad, jeder Mux-Selektor, jede Richtung, Masse und Onboard-Verbindung gegen das NXP-Rev-E-Schematic und die Quick Start Guide verifiziert ist: PWM0 J1-05 PD10 FlexPWM0_A0 out 1000 Hz; PWM1 J2-09 PC7 FlexPWM0_A1 out 2000 Hz; PWM2 J1-13 PG3 FlexPWM0_A2 out 3000 Hz; PWM3 J4-14 PG6 FlexPWM0_A3 out 4000 Hz; CAP0 J5-01 PA0 eTimer0_0 in; CAP1 J5-03 PA1 eTimer0_1 in; COMPARE0 J1-10 PA7 eTimer2_3 out 100 Hz; COMPARE1 J1-12 PA8 eTimer2_4 out 200 Hz; TRACE_ADC J6-01 PF4 GPIO out; TRACE_CONTROL J6-02 PF5 GPIO out; TRACE_SLOW J6-03 PF6 GPIO out; TRACE_XCP J6-04 PF7 GPIO out; GPIO_IN0 J1-14 PE7 GPIO in; GPIO_IN1 J4-02 PE0 GPIO in; GPIO_IN2 J4-04 PE6 GPIO in; GPIO_IN3 J4-08 PE2 GPIO in; GPIO_OUT0 J5-02 PD5 GPIO out; GPIO_OUT1 J5-04 PD6 GPIO out; GPIO_OUT2 J5-06 PD7 GPIO out; GPIO_OUT3 J5-08 PD8 GPIO out; ADC_EXT0 J4-01 PB8 ADC0_1 in; ADC_EXT1 J4-03 PB12 ADC0_14 in; UART_TX J3-14 PF14 LIN1_TXD out; UART_RX J3-16 PF15 LIN1_RXD in; CAN0_TX J6-15 PB0 CAN0_TXD out; CAN0_RX J6-13 PB1 CAN0_RXD in; CAN1_TX J5-15 PA14 CAN1_TXD out; CAN1_RX J5-13 PA15 CAN1_RXD in; GND J6-12 GND reference. Onboard-POT PE12 / ADC1_AN6 ist vorlaeufig. RGB- und Benutzerschalter-Pads muessen aus dem Schematic bestaetigt werden. CAN TX/RX sind Logiksignale, nicht CANH/CANL.
+<<<
+RATIONALE: >>>
+SRS005 requires verified J routing. The design states the allocation is provisional.
+
+SRS005 fordert verifizierte J-Belegung. Das Design stellt fest, dass die Belegung vorlaeufig ist.
+<<<
+COMMENT: >>>
+Verification: pin review in TD003 before wiring tests. Parent: SRS005.
+
+Verifikation: Pin-Review in TD003 vor Verdrahtungstests. Parent: SRS005.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS005
+
+[REQUIREMENT]
+UID: IRS002
+STATUS: Draft
+TITLE: Pin verification gate
+STATEMENT: >>>
+Target wiring tests shall not start until IRS001 pins, voltage, direction, and ground are confirmed. Test equipment shall share a common ground and compatible logic thresholds, and shall not drive an output externally.
+
+Ziel-Verdrahtungstests duerfen nicht beginnen, bevor die Pins, Spannung, Richtung und Masse aus IRS001 bestaetigt sind. Pruefgeraete muessen eine gemeinsame Masse und kompatible Logikschwellen verwenden und duerfen einen Ausgang nicht extern treiben.
+<<<
+RATIONALE: >>>
+Design sections 4 and 9.
+
+Design Abschnitte 4 und 9.
+<<<
+COMMENT: >>>
+Verification: inspection of the pin-review record. Parent: SRS005.
+
+Verifikation: Inspektion des Pin-Review-Protokolls. Parent: SRS005.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS005
+
+[/SECTION]
+
+[[SECTION]]
+TITLE: CAN UART and XCP
+
+[REQUIREMENT]
+UID: IRS003
+STATUS: Draft
+TITLE: FlexCAN0 XCP transport
+STATEMENT: >>>
+FlexCAN0 shall carry XCP at 500 kbit/s. CRO shall be 0x555. CRM/DTO shall be 0x556. Byte order shall be big-endian. The interface shall use classical CAN with 11-bit identifiers.
+
+FlexCAN0 muss XCP mit 500 kbit/s tragen. CRO muss 0x555 sein. CRM/DTO muss 0x556 sein. Die Byte-Reihenfolge muss Big-Endian sein. Die Schnittstelle muss Classical CAN mit 11-Bit-Identifiern verwenden.
+<<<
+RATIONALE: >>>
+SRS009 and design section 7.
+
+SRS009 und Design Abschnitt 7.
+<<<
+COMMENT: >>>
+Verification: host protocol test. Parent: SRS009.
+
+Verifikation: Host-Protokolltest. Parent: SRS009.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS009
+
+[REQUIREMENT]
+UID: IRS004
+STATUS: Draft
+TITLE: Heartbeat CAN frame
+STATEMENT: >>>
+The heartbeat frame shall use CAN ID 0x100, DLC 1, and a 100 ms period on FlexCAN0.
+
+Der Heartbeat-Frame muss CAN-ID 0x100, DLC 1 und eine Periode von 100 ms auf FlexCAN0 verwenden.
+<<<
+RATIONALE: >>>
+SRS010.
+
+SRS010.
+<<<
+COMMENT: >>>
+Verification: CAN capture. Parent: SRS010.
+
+Verifikation: CAN-Aufzeichnung. Parent: SRS010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS010
+
+[REQUIREMENT]
+UID: IRS005
+STATUS: Draft
+TITLE: FlexCAN1 application interface
+STATEMENT: >>>
+FlexCAN1 shall provide transmit and receive of application frames on CAN1_TX and CAN1_RX using transceivers and a terminated bus.
+
+FlexCAN1 muss Senden und Empfangen von Anwendungsframes auf CAN1_TX und CAN1_RX mit Transceivern und terminiertem Bus bereitstellen.
+<<<
+RATIONALE: >>>
+SRS008.
+
+SRS008.
+<<<
+COMMENT: >>>
+Verification: CAN1 RX/TX test. Parent: SRS008.
+
+Verifikation: CAN1-RX/TX-Test. Parent: SRS008.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS008
+
+[REQUIREMENT]
+UID: IRS006
+STATUS: Draft
+TITLE: UART loopback interface
+STATEMENT: >>>
+LINFlexD UART shall transmit on UART_TX and receive on UART_RX. The UART loopback test shall connect J3-14 to J3-16 with echo disabled.
+
+LINFlexD UART muss auf UART_TX senden und auf UART_RX empfangen. Der UART-Loopback-Test muss J3-14 mit J3-16 verbinden, wobei Echo deaktiviert ist.
+<<<
+RATIONALE: >>>
+SRS008 and design section 9.
+
+SRS008 und Design Abschnitt 9.
+<<<
+COMMENT: >>>
+Verification: known pattern received once. Parent: SRS008.
+
+Verifikation: bekanntes Muster einmal empfangen. Parent: SRS008.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS008
+
+[REQUIREMENT]
+UID: IRS007
+STATUS: Draft
+TITLE: XCP command set
+STATEMENT: >>>
+XCP shall implement CONNECT, DISCONNECT, status, MTA, upload/download, and DAQ commands consistent with the selected XCP version. Memory access shall be restricted to declared objects. Out-of-range, nonfinite, or partial invalid writes shall be rejected.
+
+XCP muss CONNECT, DISCONNECT, Status, MTA, Upload/Download und DAQ-Befehle entsprechend der gewaehlten XCP-Version implementieren. Speicherzugriff muss auf deklarierte Objekte beschraenkt sein. Schreibzugriffe ausserhalb des Bereichs, nichtendlich oder teilweise ungueltig muessen abgelehnt werden.
+<<<
+RATIONALE: >>>
+Design section 7 and SRS011.
+
+Design Abschnitt 7 und SRS011.
+<<<
+COMMENT: >>>
+Verification: host protocol and boundary tests. Parent: SRS011.
+
+Verifikation: Host-Protokoll- und Grenztests. Parent: SRS011.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS011
+
+[/SECTION]
+
+[[SECTION]]
+TITLE: Calibration measurement and deliverable interfaces
+
+[REQUIREMENT]
+UID: IRS008
+STATUS: Draft
+TITLE: A2L from linked ELF
+STATEMENT: >>>
+The A2L file shall be generated from final ELF and map symbols with correct byte order, types, and dimensions. Each MEASUREMENT and CHARACTERISTIC address shall match the linked ELF.
+
+Die A2L-Datei muss aus den endgueltigen ELF- und Map-Symbolen mit korrekter Byte-Reihenfolge, Typen und Dimensionen erzeugt werden. Jede MEASUREMENT- und CHARACTERISTIC-Adresse muss zum gelinkten ELF passen.
+<<<
+RATIONALE: >>>
+SRS011 and SRS004.
+
+SRS011 und SRS004.
+<<<
+COMMENT: >>>
+Verification: A2L versus ELF comparison. Parent: SRS004.
+
+Verifikation: Vergleich A2L gegen ELF. Parent: SRS004.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS004
+
+[REQUIREMENT]
+UID: IRS009
+STATUS: Draft
+TITLE: DBC CAN map
+STATEMENT: >>>
+The DBC file shall describe heartbeat ID 0x100 DLC 1, XCP CRO 0x555, XCP CRM/DTO 0x556, and FlexCAN1 application frames used by the item. DBC identifiers shall match this IRS.
+
+Die DBC-Datei muss Heartbeat-ID 0x100 DLC 1, XCP CRO 0x555, XCP CRM/DTO 0x556 und die vom Item verwendeten FlexCAN1-Anwendungsframes beschreiben. DBC-Identifier muessen dieser IRS entsprechen.
+<<<
+RATIONALE: >>>
+SRS004 requires a DBC deliverable that matches the CAN map.
+
+SRS004 fordert einen DBC-Liefergegenstand, der zur CAN-Abbildung passt.
+<<<
+COMMENT: >>>
+Verification: DBC versus IRS identifier check in TD002 and TD004. Parent: SRS004.
+
+Verifikation: DBC-gegen-IRS-Identifier-Pruefung in TD002 und TD004. Parent: SRS004.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS004
+
+[REQUIREMENT]
+UID: IRS010
+STATUS: Draft
+TITLE: HEX flash image
+STATEMENT: >>>
+The HEX file shall be an Intel HEX image of the linked ELF suitable for OpenSDA programming.
+
+Die HEX-Datei muss ein Intel-HEX-Abbild des gelinkten ELF sein, das fuer die OpenSDA-Programmierung geeignet ist.
+<<<
+RATIONALE: >>>
+SRS003 and SRS004.
+
+SRS003 und SRS004.
+<<<
+COMMENT: >>>
+Verification: HEX versus ELF image comparison and flash. Parent: SRS004.
+
+Verifikation: Vergleich HEX gegen ELF-Abbild und Flash. Parent: SRS004.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS004
+
+[REQUIREMENT]
+UID: IRS011
+STATUS: Draft
+TITLE: Measurement set
+STATEMENT: >>>
+The XCP measurement set shall include heartbeat uint8, pot_raw uint16, adc_ext uint16[2], gpio_in uint8 bitmask, capture_hz uint32[2], capture_permille uint32[2], algorithm_out float32, slow_ticks slow_max_ticks slow_overruns uint32, can1_rx_count uart_rx_count uint32, and per-task task_response_us, task_max_us, task_deadline_miss, task_jitter_us, task_cpu_utilization, and task_stack_high_water.
+
+Der XCP-Messsatz muss heartbeat uint8, pot_raw uint16, adc_ext uint16[2], gpio_in uint8 Bitmaske, capture_hz uint32[2], capture_permille uint32[2], algorithm_out float32, slow_ticks slow_max_ticks slow_overruns uint32, can1_rx_count uart_rx_count uint32 sowie je Task task_response_us, task_max_us, task_deadline_miss, task_jitter_us, task_cpu_utilization und task_stack_high_water enthalten.
+<<<
+RATIONALE: >>>
+Design section 7 measurements table.
+
+Design Abschnitt 7 Messtabelle.
+<<<
+COMMENT: >>>
+Verification: A2L measurement list inspection and XCP read. Parent: SRS011.
+
+Verifikation: Inspektion der A2L-Messliste und XCP-Lesen. Parent: SRS011.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS011
+
+[REQUIREMENT]
+UID: IRS012
+STATUS: Draft
+TITLE: Calibration set
+STATEMENT: >>>
+The calibration set shall include rgb_mode uint8 default 0 range 0-2; rgb_r rgb_g rgb_b uint8 defaults 32/0/0 range 0-255; pwm uint16[4] defaults 100,250,500,750 range 0-1000 permille; pwm_hz uint32[4] defaults 1000,2000,3000,4000 range 1-20000 Hz; compare_hz uint32[2] defaults 100,200 range 1-20000 Hz; gpio_out uint8 default 0 range 0-15; gain float32 default 1 range 0-10; workload uint32 default 64 range 0-256.
+
+Der Kalibriersatz muss rgb_mode uint8 Standard 0 Bereich 0-2; rgb_r rgb_g rgb_b uint8 Standard 32/0/0 Bereich 0-255; pwm uint16[4] Standard 100,250,500,750 Bereich 0-1000 Promille; pwm_hz uint32[4] Standard 1000,2000,3000,4000 Bereich 1-20000 Hz; compare_hz uint32[2] Standard 100,200 Bereich 1-20000 Hz; gpio_out uint8 Standard 0 Bereich 0-15; gain float32 Standard 1 Bereich 0-10; workload uint32 Standard 64 Bereich 0-256 enthalten.
+<<<
+RATIONALE: >>>
+Design section 7 calibration table.
+
+Design Abschnitt 7 Kalibriertabelle.
+<<<
+COMMENT: >>>
+Verification: boundary writes. Parent: SRS011.
+
+Verifikation: Grenzschreibzugriffe. Parent: SRS011.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS011
+
+[/SECTION]
