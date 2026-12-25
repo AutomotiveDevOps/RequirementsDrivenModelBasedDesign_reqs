@@ -1,0 +1,342 @@
+[DOCUMENT]
+TITLE: SSS001 DEVKIT-MPC5744P Software Requirements
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+This Software Requirements Specification allocates system and interface requirements to software. MATLAB release and toolchain versions shall be pinned before implementation. Exact version numbers are not invented here.
+
+Diese Software Requirements Specification ordnet System- und Schnittstellenanforderungen der Software zu. MATLAB-Release und Toolchain-Versionen muessen vor der Implementierung festgeschrieben werden. Genaue Versionsnummern werden hier nicht erfunden.
+<<<
+
+[[SECTION]]
+TITLE: Runtime generation and host behavior
+
+[REQUIREMENT]
+UID: SSS001
+STATUS: Draft
+TITLE: FreeRTOS runtime and absolute delay
+STATEMENT: >>>
+Software shall run FreeRTOS with vTaskDelayUntil, bounded queues, and ISR-safe notification APIs. High-priority tasks shall not block on CAN transmission. Tick resolution and counter rollover shall be verified after measurement.
+
+Die Software muss FreeRTOS mit vTaskDelayUntil, begrenzten Queues und ISR-sicheren Notification-APIs betreiben. Hochpriore Tasks duerfen beim CAN-Senden nicht blockieren. Tick-Aufloesung und Zaehlerueberlauf muessen nach der Messung verifiziert werden.
+<<<
+RATIONALE: >>>
+SRS001 and SRS013. Design section 5.
+
+SRS001 und SRS013. Design Abschnitt 5.
+<<<
+COMMENT: >>>
+Verification: inspection and timing capture. Parent: SRS001.
+
+Verifikation: Inspektion und Timing-Aufzeichnung. Parent: SRS001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS001
+
+[REQUIREMENT]
+UID: SSS002
+STATUS: Draft
+TITLE: Library blocks only
+STATEMENT: >>>
+Software shall instantiate hardware and board functions only with blocks from devkit_MPC5744P_tlc. Each used block shall define sample times, port dimensions, data types, and tunable parameters.
+
+Die Software darf Hardware- und Board-Funktionen nur mit Bloecken aus devkit_MPC5744P_tlc instanziieren. Jeder verwendete Block muss Abtastzeiten, Portdimensionen, Datentypen und einstellbare Parameter definieren.
+<<<
+RATIONALE: >>>
+SRS002 and OCD007.
+
+SRS002 und OCD007.
+<<<
+COMMENT: >>>
+Verification: model inspection. Parent: SRS002.
+
+Verifikation: Modellinspektion. Parent: SRS002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS002
+
+[REQUIREMENT]
+UID: SSS003
+STATUS: Draft
+TITLE: Host simulation without MCU registers
+STATEMENT: >>>
+Host simulation shall use deterministic mock or loopback behavior and shall never access MCU registers.
+
+Die Host-Simulation muss deterministisches Mock- oder Loopback-Verhalten verwenden und darf niemals auf MCU-Register zugreifen.
+<<<
+RATIONALE: >>>
+Design section 3.
+
+Design Abschnitt 3.
+<<<
+COMMENT: >>>
+Verification: host simulation inspection. Parent: SRS002.
+
+Verifikation: Inspektion der Host-Simulation. Parent: SRS002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS002
+
+[REQUIREMENT]
+UID: SSS004
+STATUS: Draft
+TITLE: TLC HAL and no duplicate init
+STATEMENT: >>>
+Each hardware S-Function shall have a matching TLC file that emits calls into the library HAL, registers source and include dependencies, and avoids duplicate peripheral initialization.
+
+Jede Hardware-S-Function muss eine passende TLC-Datei haben, die Aufrufe in die Bibliotheks-HAL erzeugt, Quell- und Include-Abhaengigkeiten registriert und doppelte Peripherie-Initialisierung vermeidet.
+<<<
+RATIONALE: >>>
+Design section 3. The library already supplies matching TLC for Path A blocks.
+
+Design Abschnitt 3. Die Bibliothek liefert bereits passende TLC fuer Path-A-Bloecke.
+<<<
+COMMENT: >>>
+Verification: generated source inspection. Parent: SRS002.
+
+Verifikation: Inspektion des erzeugten Quellcodes. Parent: SRS002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS002
+
+[REQUIREMENT]
+UID: SSS005
+STATUS: Draft
+TITLE: Generated code and library runtime
+STATEMENT: >>>
+Generated model initialize and step functions shall be invoked by the library FreeRTOS runtime. Application software shall not replace the library scheduler with a second main that owns the same rates.
+
+Erzeugte Modell-Initialize- und Step-Funktionen muessen von der FreeRTOS-Laufzeit der Bibliothek aufgerufen werden. Die Anwendungssoftware darf den Bibliotheks-Scheduler nicht durch ein zweites main ersetzen, das dieselben Raten besitzt.
+<<<
+RATIONALE: >>>
+Design section 3 required generated code not to own an independent scheduler. The library runtime already owns main and rate tasks.
+
+Design Abschnitt 3 forderte, dass erzeugter Code keinen unabhaengigen Scheduler besitzt. Die Bibliothekslaufzeit besitzt bereits main und Ratentasks.
+<<<
+COMMENT: >>>
+Verification: generated source and map inspection. Parent: SRS001.
+
+Verifikation: Inspektion von erzeugtem Quellcode und Map. Parent: SRS001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS001
+
+[REQUIREMENT]
+UID: SSS006
+STATUS: Draft
+TITLE: Cross-rate single writer
+STATEMENT: >>>
+Software shall use explicit rate transitions and single-writer ownership for cross-rate data. Calibrations shall be snapshotted at task release and applied atomically after validation.
+
+Die Software muss explizite Ratenuebergaenge und Single-Writer-Eigentum fuer datenratenuebergreifende Daten verwenden. Kalibrierungen muessen bei Task-Freigabe gesnapshottet und nach Validierung atomar angewendet werden.
+<<<
+RATIONALE: >>>
+Design sections 3 and 5.
+
+Design Abschnitte 3 und 5.
+<<<
+COMMENT: >>>
+Verification: design inspection and XCP write test. Parent: SRS013.
+
+Verifikation: Designinspektion und XCP-Schreibtest. Parent: SRS013.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS013
+
+[/SECTION]
+
+[[SECTION]]
+TITLE: Rates algorithms XCP and tools
+
+[REQUIREMENT]
+UID: SSS007
+STATUS: Draft
+TITLE: Spec periods as model rates
+STATEMENT: >>>
+Software shall provide model rates of 1 ms, 5 ms, 10 ms, 20 ms, 100 ms, and 1000 ms corresponding to ADC, fast model, control and heartbeat, peripheral, slow model, and diagnostics. An XCP event task or equivalent library XCP service shall handle CAN receive and protocol. Extra application tasks shall be added only where the library runtime cannot host XCP event handling or diagnostics.
+
+Die Software muss Modellraten von 1 ms, 5 ms, 10 ms, 20 ms, 100 ms und 1000 ms fuer ADC, schnelles Modell, Control und Heartbeat, Peripherie, langsames Modell und Diagnose bereitstellen. Eine XCP-Ereignistask oder ein gleichwertiger Bibliotheks-XCP-Dienst muss CAN-Empfang und Protokoll behandeln. Zusaetzliche Anwendungstasks duerfen nur hinzugefuegt werden, wenn die Bibliothekslaufzeit XCP-Ereignisbehandlung oder Diagnose nicht aufnehmen kann.
+<<<
+RATIONALE: >>>
+Design section 5 task table versus library one-task-per-rate runtime.
+
+Design Abschnitt 5 Task-Tabelle gegenueber der Bibliothekslaufzeit mit einer Task je Rate.
+<<<
+COMMENT: >>>
+Verification: configuration inspection and scheduling test. Parent: SRS013.
+
+Verifikation: Konfigurationsinspektion und Scheduling-Test. Parent: SRS013.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS013
+
+[REQUIREMENT]
+UID: SSS008
+STATUS: Draft
+TITLE: Fast and slow algorithms
+STATEMENT: >>>
+The fast model shall run a second-order IIR and PID at 5 ms, with an optional Kalman estimator at 10 ms. The slow model shall run a 128-point FFT over buffered POT samples, bounded iterative 8x8 matrix multiplication, and a nonlinear solver at 100 ms. Workload shall control iteration count. Zero shall disable optional iterations. Algorithms shall use fixed-size arrays, bounded loops, no dynamic allocation, finite-value checks, and explicit state initialization. POT shall be normalized to [0,1] using verified ADC resolution.
+
+Das schnelle Modell muss einen IIR zweiter Ordnung und PID bei 5 ms ausfuehren, mit optionalem Kalman-Schaetzer bei 10 ms. Das langsame Modell muss eine 128-Punkt-FFT ueber gepufferte POT-Abtastwerte, begrenzte iterative 8x8-Matrixmultiplikation und einen nichtlinearen Loeser bei 100 ms ausfuehren. Workload muss die Iterationszahl steuern. Null muss optionale Iterationen deaktivieren. Algorithmen muessen Arrays fester Groesse, begrenzte Schleifen, keine dynamische Allokation, Pruefungen auf endliche Werte und explizite Zustandsinitialisierung verwenden. POT muss mit verifizierter ADC-Aufloesung auf [0,1] normiert werden.
+<<<
+RATIONALE: >>>
+SRS015 and design section 8.
+
+SRS015 und Design Abschnitt 8.
+<<<
+COMMENT: >>>
+Verification: host and target algorithm tests. Numerical tolerance is an open parameter. Parent: SRS015.
+
+Verifikation: Host- und Ziel-Algorithmustests. Die numerische Toleranz ist ein offener Parameter. Parent: SRS015.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS015
+
+[REQUIREMENT]
+UID: SSS009
+STATUS: Draft
+TITLE: RGB ownership and modes
+STATEMENT: >>>
+RGB mode 0 shall use calibrated RGB values. Mode 1 shall map POT from blue to red. Mode 2 shall map heartbeat to green intensity. RGB ownership shall stay in the control rate. Simultaneous XCP and switch updates shall have defined event ordering. Software PWM shall be used if onboard LED polarity and PWM routing do not permit intensity control, and its timing overhead shall be measured.
+
+RGB-Modus 0 muss kalibrierte RGB-Werte verwenden. Modus 1 muss POT von Blau nach Rot abbilden. Modus 2 muss den Heartbeat auf die Gruenintensitaet abbilden. RGB-Eigentum muss in der Control-Rate bleiben. Gleichzeitige XCP- und Schalter-Updates muessen eine definierte Ereignisreihenfolge haben. Software-PWM muss verwendet werden, wenn Onboard-LED-Polaritaet und PWM-Routing keine Intensitaetssteuerung erlauben, und ihr Timing-Overhead muss gemessen werden.
+<<<
+RATIONALE: >>>
+SRS016 and design section 8.
+
+SRS016 und Design Abschnitt 8.
+<<<
+COMMENT: >>>
+Verification: functional test after polarity confirmation. Parent: SRS016.
+
+Verifikation: Funktionstest nach Polaritaetsbestaetigung. Parent: SRS016.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS016
+
+[REQUIREMENT]
+UID: SSS010
+STATUS: Draft
+TITLE: A2L DBC and exported storage
+STATEMENT: >>>
+All tunable model parameters shall use exported storage suitable for A2L generation. Signals marked as test points shall be retained as XCP measurements. The build shall generate A2L from the final ELF and shall generate DBC from the same CAN map as the firmware.
+
+Alle einstellbaren Modellparameter muessen exportierten Speicher verwenden, der fuer die A2L-Erzeugung geeignet ist. Als Testpunkte markierte Signale muessen als XCP-Messgroessen erhalten bleiben. Der Build muss A2L aus dem finalen ELF erzeugen und DBC aus derselben CAN-Abbildung wie die Firmware erzeugen.
+<<<
+RATIONALE: >>>
+SRS004, IRS008, IRS009.
+
+SRS004, IRS008, IRS009.
+<<<
+COMMENT: >>>
+Verification: A2L and DBC inspection. Parent: SRS004.
+
+Verifikation: A2L- und DBC-Inspektion. Parent: SRS004.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS004
+
+[REQUIREMENT]
+UID: SSS011
+STATUS: Draft
+TITLE: Toolchain version pin
+STATEMENT: >>>
+MATLAB release, Simulink Coder, LLVM e200, OpenSDA, and XCP/A2L tool versions shall be recorded and pinned before implementation starts. This requirement does not invent those version numbers.
+
+MATLAB-Release, Simulink Coder, LLVM e200, OpenSDA und XCP/A2L-Werkzeugversionen muessen vor Implementierungsbeginn erfasst und festgeschrieben werden. Diese Anforderung erfindet diese Versionsnummern nicht.
+<<<
+RATIONALE: >>>
+Design section 3 required pinned MATLAB and toolchain versions.
+
+Design Abschnitt 3 forderte festgeschriebene MATLAB- und Toolchain-Versionen.
+<<<
+COMMENT: >>>
+Verification: inspection of the recorded version list before implementation. Parent: SRS003.
+
+Verifikation: Inspektion der erfassten Versionsliste vor der Implementierung. Parent: SRS003.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS003
+
+[REQUIREMENT]
+UID: SSS012
+STATUS: Draft
+TITLE: Watchdog supervision
+STATEMENT: >>>
+Software shall service the watchdog only when supervised tasks report healthy. A controlled stall of a supervised task shall stop servicing, record reset cause, and leave outputs in the safe inactive state. The timeout value shall be the confirmed open parameter from SRS017.
+
+Die Software darf den Watchdog nur bedienen, wenn ueberwachte Tasks Gesundheit melden. Ein kontrollierter Stillstand einer ueberwachten Task muss die Bedienung stoppen, die Reset-Ursache erfassen und die Ausgaenge im sicheren inaktiven Zustand lassen. Der Timeout-Wert muss der bestaetigte offene Parameter aus SRS017 sein.
+<<<
+RATIONALE: >>>
+SRS017.
+
+SRS017.
+<<<
+COMMENT: >>>
+Verification: watchdog timeout test after timeout confirmation. Parent: SRS017.
+
+Verifikation: Watchdog-Timeout-Test nach Timeout-Bestaetigung. Parent: SRS017.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS017
+
+[REQUIREMENT]
+UID: SSS013
+STATUS: Draft
+TITLE: Trace instrumentation bounds
+STATEMENT: >>>
+Application trace mode shall assert a trace GPIO at work entry and clear it at completion. Scheduler mode shall use task switch hooks and map task handles to GPIOs. Hooks shall be bounded, nonblocking, and use direct GPIO writes. Disabled mode shall compile out instrumentation.
+
+Der Application-Trace-Modus muss ein Trace-GPIO beim Arbeitseintritt setzen und bei Abschluss loeschen. Der Scheduler-Modus muss Task-Switch-Hooks verwenden und Task-Handles auf GPIOs abbilden. Hooks muessen begrenzt, nichtblockierend sein und direkte GPIO-Schreibzugriffe verwenden. Der Disabled-Modus muss die Instrumentierung herauscompilieren.
+<<<
+RATIONALE: >>>
+SRS014 and design section 6.
+
+SRS014 und Design Abschnitt 6.
+<<<
+COMMENT: >>>
+Verification: preemption and mode tests. Parent: SRS014.
+
+Verifikation: Preemption- und Modustests. Parent: SRS014.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS014
+
+[REQUIREMENT]
+UID: SSS014
+STATUS: Draft
+TITLE: Unused excluded library blocks
+STATEMENT: >>>
+Software shall not call SPI, eDMA, SENT, LIN, I2C, or DMAMUX library services for this item.
+
+Die Software darf fuer dieses Item keine Bibliotheksdienste fuer SPI, eDMA, SENT, LIN, I2C oder DMAMUX aufrufen.
+<<<
+RATIONALE: >>>
+SRS019.
+
+SRS019.
+<<<
+COMMENT: >>>
+Verification: generated source inspection. Parent: SRS019.
+
+Verifikation: Inspektion des erzeugten Quellcodes. Parent: SRS019.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS019
+
+[/SECTION]
