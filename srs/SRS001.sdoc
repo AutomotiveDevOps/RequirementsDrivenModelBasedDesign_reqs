@@ -104,7 +104,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: OCD006
 
-[/SECTION]
+[[/SECTION]]
 
 [[SECTION]]
 TITLE: Input and output
@@ -201,7 +201,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: OCD002
 
-[/SECTION]
+[[/SECTION]]
 
 [[SECTION]]
 TITLE: XCP and CAN
@@ -298,7 +298,7 @@ RELATIONS:
 - TYPE: Parent
   VALUE: OCD005
 
-[/SECTION]
+[[/SECTION]]
 
 [[SECTION]]
 TITLE: Real-time behavior algorithms and safety
@@ -464,4 +464,4 @@ RELATIONS:
 - TYPE: Parent
   VALUE: OCD003
 
-[/SECTION]
+[[/SECTION]]
