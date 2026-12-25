@@ -1,0 +1,204 @@
+[DOCUMENT]
+TITLE: TD001 Host and Unit Tests
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+Host and unit tests that can run without the DEVKIT board. Each test parents the requirements it verifies.
+
+Host- und Unit-Tests, die ohne die DEVKIT-Platine laufen koennen. Jeder Test ist Parent der Anforderungen, die er verifiziert.
+<<<
+
+[REQUIREMENT]
+UID: TD101
+STATUS: Draft
+TITLE: Inspect item definition and QM classification
+STATEMENT: >>>
+Inspect OCD001 through OCD007 and confirm the item, J-header scope, exclusions, QM classification, host CAN interface, four deliverables, and Path A library constraint are stated. Pass if each statement is present and no ASIL claim is made.
+
+OCD001 bis OCD007 inspizieren und bestaetigen, dass Item, J-Header-Umfang, Ausschluesse, QM-Klassifikation, Host-CAN-Schnittstelle, vier Liefergegenstaende und Path-A-Bibliothekszwang angegeben sind. Bestanden, wenn jede Aussage vorhanden ist und kein ASIL-Anspruch erhoben wird.
+<<<
+COMMENT: >>>
+Verification method: inspection. Parent: TP001.
+
+Verifikationsmethode: Inspektion. Parent: TP001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+- TYPE: Parent
+  VALUE: OCD002
+- TYPE: Parent
+  VALUE: OCD003
+- TYPE: Parent
+  VALUE: OCD004
+- TYPE: Parent
+  VALUE: OCD005
+- TYPE: Parent
+  VALUE: OCD006
+- TYPE: Parent
+  VALUE: OCD007
+- TYPE: Parent
+  VALUE: TP001
+- TYPE: Parent
+  VALUE: TP004
+
+[REQUIREMENT]
+UID: TD102
+STATUS: Draft
+TITLE: Inspect Path A library and GRT target
+STATEMENT: >>>
+Inspect the model and generated source. Pass if every hardware block is from devkit_MPC5744P_tlc, the system target is devkit_MPC5744P_tlc, runtime is FreeRTOS, Path B blocks are absent, and SPI/eDMA/SENT/LIN blocks are absent.
+
+Modell und erzeugten Quellcode inspizieren. Bestanden, wenn jeder Hardware-Block aus devkit_MPC5744P_tlc stammt, das System Target devkit_MPC5744P_tlc ist, die Laufzeit FreeRTOS ist, Path-B-Bloecke fehlen und SPI/eDMA/SENT/LIN-Bloecke fehlen.
+<<<
+COMMENT: >>>
+Verification method: inspection. Parent: SRS002.
+
+Verifikationsmethode: Inspektion. Parent: SRS002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS002
+- TYPE: Parent
+  VALUE: SRS019
+- TYPE: Parent
+  VALUE: SSS002
+- TYPE: Parent
+  VALUE: SSS004
+- TYPE: Parent
+  VALUE: SSS014
+- TYPE: Parent
+  VALUE: SDD001
+- TYPE: Parent
+  VALUE: SDD006
+
+[REQUIREMENT]
+UID: TD103
+STATUS: Draft
+TITLE: Host simulation without MCU registers
+STATEMENT: >>>
+Run host simulation of the application model. Pass if simulation completes with deterministic mock or loopback behavior and no MCU register access is observed in the host driver path.
+
+Host-Simulation des Anwendungsmodells ausfuehren. Bestanden, wenn die Simulation mit deterministischem Mock- oder Loopback-Verhalten abschliesst und im Host-Treiberpfad kein MCU-Registerzugriff beobachtet wird.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SSS003.
+
+Verifikationsmethode: Test. Parent: SSS003.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS003
+- TYPE: Parent
+  VALUE: SRS015
+
+[REQUIREMENT]
+UID: TD104
+STATUS: Draft
+TITLE: Calibration boundary checks
+STATEMENT: >>>
+Write each IRS012 calibration at minimum, maximum, and one out-of-range value. Pass if in-range writes are accepted and out-of-range, nonfinite, or partial invalid writes are rejected. Measurement objects shall reject writes.
+
+Jede Kalibrierung aus IRS012 mit Minimum, Maximum und einem Wert ausserhalb des Bereichs schreiben. Bestanden, wenn Schreibzugriffe im Bereich akzeptiert und Schreibzugriffe ausserhalb des Bereichs, nichtendlich oder teilweise ungueltig abgelehnt werden. Messobjekte muessen Schreibzugriffe ablehnen.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SRS011.
+
+Verifikationsmethode: Test. Parent: SRS011.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS011
+- TYPE: Parent
+  VALUE: IRS007
+- TYPE: Parent
+  VALUE: IRS012
+
+[REQUIREMENT]
+UID: TD105
+STATUS: Draft
+TITLE: A2L addresses match ELF
+STATEMENT: >>>
+Generate A2L from the linked ELF. Compare each MEASUREMENT and CHARACTERISTIC address, type, and dimension with ELF/map symbols. Pass if every IRS011 and IRS012 object is present and addresses match.
+
+A2L aus dem gelinkten ELF erzeugen. Jede MEASUREMENT- und CHARACTERISTIC-Adresse, jeden Typ und jede Dimension mit ELF/Map-Symbolen vergleichen. Bestanden, wenn jedes Objekt aus IRS011 und IRS012 vorhanden ist und die Adressen passen.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: IRS008.
+
+Verifikationsmethode: Test. Parent: IRS008.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS008
+- TYPE: Parent
+  VALUE: IRS011
+- TYPE: Parent
+  VALUE: SSS010
+- TYPE: Parent
+  VALUE: SDD005
+
+[REQUIREMENT]
+UID: TD106
+STATUS: Draft
+TITLE: Toolchain pin record
+STATEMENT: >>>
+Inspect the implementation baseline. Pass if MATLAB, Simulink Coder, LLVM e200, OpenSDA, and XCP/A2L tool versions are recorded before firmware implementation. This test is BLOCKED until those versions are written down.
+
+Die Implementierungsbasis inspizieren. Bestanden, wenn MATLAB-, Simulink-Coder-, LLVM-e200-, OpenSDA- und XCP/A2L-Werkzeugversionen vor der Firmware-Implementierung erfasst sind. Dieser Test ist BLOCKED, bis diese Versionen niedergeschrieben sind.
+<<<
+COMMENT: >>>
+Verification method: inspection. Open parameter: tool versions. Parent: SSS011.
+
+Verifikationsmethode: Inspektion. Offener Parameter: Werkzeugversionen. Parent: SSS011.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS011
+- TYPE: Parent
+  VALUE: TP003
+
+[REQUIREMENT]
+UID: TD107
+STATUS: Draft
+TITLE: Algorithm host numerical check
+STATEMENT: >>>
+Run fast and slow algorithms on the host with documented POT vectors and workload 0 and 64. Compare outputs with the documented reference. Pass if results match within the recorded numerical tolerance. BLOCKED until that tolerance is recorded.
+
+Schnelle und langsame Algorithmen auf dem Host mit dokumentierten POT-Vektoren und Workload 0 und 64 ausfuehren. Ausgaenge mit der dokumentierten Referenz vergleichen. Bestanden, wenn die Ergebnisse innerhalb der erfassten numerischen Toleranz liegen. BLOCKED, bis diese Toleranz erfasst ist.
+<<<
+COMMENT: >>>
+Verification method: test. Open parameter: numerical tolerance. Parent: SSS008.
+
+Verifikationsmethode: Test. Offener Parameter: numerische Toleranz. Parent: SSS008.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS008
+- TYPE: Parent
+  VALUE: TP003
+
+[REQUIREMENT]
+UID: TD108
+STATUS: Draft
+TITLE: Compare and trace block allocation
+STATEMENT: >>>
+Inspect the model. Pass if COMPARE0/COMPARE1 use etimer_pwm on PA7/PA8 or a pin-reviewed replacement, and the four trace signals use digital_output on PF4-PF7 or a documented library GPIO hook.
+
+Das Modell inspizieren. Bestanden, wenn COMPARE0/COMPARE1 etimer_pwm auf PA7/PA8 oder einen pin-geprueften Ersatz verwenden und die vier Trace-Signale digital_output auf PF4-PF7 oder einen dokumentierten Bibliotheks-GPIO-Hook verwenden.
+<<<
+COMMENT: >>>
+Verification method: inspection. Parent: SDD002.
+
+Verifikationsmethode: Inspektion. Parent: SDD002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SDD002
+- TYPE: Parent
+  VALUE: SDD003
+- TYPE: Parent
+  VALUE: SRS007
+- TYPE: Parent
+  VALUE: SRS014
