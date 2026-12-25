@@ -1,0 +1,126 @@
+[DOCUMENT]
+TITLE: TD004 Deliverable Acceptance Tests
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+Acceptance that .elf, .hex, .a2l, and .dbc exist, match, and can be used for flash and calibration. Evidence from TP002 is required.
+
+Abnahme, dass .elf, .hex, .a2l und .dbc existieren, zusammenpassen und fuer Flash und Kalibrierung verwendet werden koennen. Nachweise aus TP002 sind erforderlich.
+<<<
+
+[REQUIREMENT]
+UID: TD401
+STATUS: Draft
+TITLE: Four artifacts present
+STATEMENT: >>>
+Inspect the accepted build output. Pass if files with the same model base name exist for .elf, .hex, .a2l, and .dbc.
+
+Die Ausgabe des akzeptierten Builds inspizieren. Bestanden, wenn Dateien mit demselben Modell-Basisnamen fuer .elf, .hex, .a2l und .dbc existieren.
+<<<
+COMMENT: >>>
+Verification method: inspection. Parent: SRS004.
+
+Verifikationsmethode: Inspektion. Parent: SRS004.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS004
+- TYPE: Parent
+  VALUE: OCD006
+- TYPE: Parent
+  VALUE: TP001
+- TYPE: Parent
+  VALUE: TP002
+
+[REQUIREMENT]
+UID: TD402
+STATUS: Draft
+TITLE: Artifact consistency
+STATEMENT: >>>
+Repeat TD105, TD205, and TD206 on the accepted artifacts. Pass if A2L matches ELF, DBC matches IRS, and HEX matches ELF.
+
+TD105, TD205 und TD206 auf den akzeptierten Artefakten wiederholen. Bestanden, wenn A2L zum ELF passt, DBC zur IRS passt und HEX zum ELF passt.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SDD007.
+
+Verifikationsmethode: Test. Parent: SDD007.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SDD007
+- TYPE: Parent
+  VALUE: IRS008
+- TYPE: Parent
+  VALUE: IRS009
+- TYPE: Parent
+  VALUE: IRS010
+- TYPE: Parent
+  VALUE: SSS010
+
+[REQUIREMENT]
+UID: TD403
+STATUS: Draft
+TITLE: OpenSDA flash of HEX
+STATEMENT: >>>
+Program the board with the accepted HEX through OpenSDA. Pass if programming completes and the target boots FreeRTOS as in TD202.
+
+Die Platine mit dem akzeptierten HEX ueber OpenSDA programmieren. Bestanden, wenn die Programmierung abschliesst und das Ziel FreeRTOS wie in TD202 bootet.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SRS003.
+
+Verifikationsmethode: Test. Parent: SRS003.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS003
+- TYPE: Parent
+  VALUE: IRS010
+
+[REQUIREMENT]
+UID: TD404
+STATUS: Draft
+TITLE: A2L loads against flashed ELF
+STATEMENT: >>>
+Load the accepted A2L in the host XCP tool against the flashed target. Pass if CONNECT succeeds and IRS011 measurements and IRS012 calibrations are accessible at the A2L addresses.
+
+Die akzeptierte A2L im Host-XCP-Werkzeug gegen das geflashte Ziel laden. Bestanden, wenn CONNECT gelingt und die Messgroessen aus IRS011 und Kalibrierungen aus IRS012 an den A2L-Adressen zugaenglich sind.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SRS011.
+
+Verifikationsmethode: Test. Parent: SRS011.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS011
+- TYPE: Parent
+  VALUE: IRS008
+- TYPE: Parent
+  VALUE: IRS011
+- TYPE: Parent
+  VALUE: IRS012
+
+[REQUIREMENT]
+UID: TD405
+STATUS: Draft
+TITLE: Evidence pack complete
+STATEMENT: >>>
+Inspect the acceptance record. Pass if firmware hash, calibration snapshot, analyzer capture, CAN log, A2L, DBC, HEX, and test results are present.
+
+Das Abnahmeprotokoll inspizieren. Bestanden, wenn Firmware-Hash, Kalibrier-Snapshot, Analysator-Aufzeichnung, CAN-Log, A2L, DBC, HEX und Testergebnisse vorhanden sind.
+<<<
+COMMENT: >>>
+Verification method: inspection. Parent: TP002.
+
+Verifikationsmethode: Inspektion. Parent: TP002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: TP002
+- TYPE: Parent
+  VALUE: SRS018
+- TYPE: Parent
+  VALUE: TP004
