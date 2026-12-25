@@ -1,0 +1,184 @@
+[DOCUMENT]
+TITLE: TD002 Integration Tests
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+Integration tests for generated code, FreeRTOS rates, XCP, DBC, and HEX versus ELF. These tests may run on host-generated artifacts and, where needed, on the flashed target after IRS002.
+
+Integrationstests fuer erzeugten Code, FreeRTOS-Raten, XCP, DBC und HEX gegen ELF. Diese Tests koennen auf host-erzeugten Artefakten und, wo noetig, auf dem geflashten Ziel nach IRS002 laufen.
+<<<
+
+[REQUIREMENT]
+UID: TD201
+STATUS: Draft
+TITLE: Clean Makefile LLVM build
+STATEMENT: >>>
+Perform a clean Makefile build with LLVM PowerPC e200 EABI. Pass if the build completes without Eclipse and produces ELF.
+
+Einen sauberen Makefile-Build mit LLVM PowerPC e200 EABI ausfuehren. Bestanden, wenn der Build ohne Eclipse abschliesst und ELF erzeugt.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SRS003.
+
+Verifikationsmethode: Test. Parent: SRS003.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS003
+- TYPE: Parent
+  VALUE: SSS005
+- TYPE: Parent
+  VALUE: SDD007
+
+[REQUIREMENT]
+UID: TD202
+STATUS: Draft
+TITLE: FreeRTOS boot and rate tasks
+STATEMENT: >>>
+Boot the FreeRTOS image on one e200 core. Pass if the 1/5/10/20/100/1000 ms rates run, XCP service is present, and generated step functions are invoked by the library runtime.
+
+Das FreeRTOS-Abbild auf einem e200-Kern booten. Bestanden, wenn die Raten 1/5/10/20/100/1000 ms laufen, der XCP-Dienst vorhanden ist und erzeugte Step-Funktionen von der Bibliothekslaufzeit aufgerufen werden.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SRS001.
+
+Verifikationsmethode: Test. Parent: SRS001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS001
+- TYPE: Parent
+  VALUE: SSS001
+- TYPE: Parent
+  VALUE: SSS005
+- TYPE: Parent
+  VALUE: SSS007
+- TYPE: Parent
+  VALUE: SDD004
+
+[REQUIREMENT]
+UID: TD203
+STATUS: Draft
+TITLE: XCP connect polling and DAQ
+STATEMENT: >>>
+Connect a host XCP client at 500 kbit/s with CRO 0x555 and CRM 0x556. Poll heartbeat and run DAQ on the 1/10/100/1000 ms events. Pass if CONNECT succeeds, polling matches, DAQ samples arrive, and bus utilization stays within the recorded budget. BLOCKED until the DAQ utilization budget is recorded.
+
+Einen Host-XCP-Client mit 500 kbit/s, CRO 0x555 und CRM 0x556 verbinden. Heartbeat pollen und DAQ auf den Ereignissen 1/10/100/1000 ms ausfuehren. Bestanden, wenn CONNECT gelingt, Polling uebereinstimmt, DAQ-Abtastwerte ankommen und die Busauslastung innerhalb des erfassten Budgets bleibt. BLOCKED, bis das DAQ-Auslastungsbudget erfasst ist.
+<<<
+COMMENT: >>>
+Verification method: test. Open parameter: DAQ utilization budget. Parent: SRS012.
+
+Verifikationsmethode: Test. Offener Parameter: DAQ-Auslastungsbudget. Parent: SRS012.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS009
+- TYPE: Parent
+  VALUE: SRS012
+- TYPE: Parent
+  VALUE: IRS003
+- TYPE: Parent
+  VALUE: IRS007
+- TYPE: Parent
+  VALUE: TP003
+
+[REQUIREMENT]
+UID: TD204
+STATUS: Draft
+TITLE: Heartbeat CAN and XCP snapshot
+STATEMENT: >>>
+Capture CAN ID 0x100 for at least 1 s and read the heartbeat measurement. Pass if DLC is 1, the counter increments modulo 256 every 100 ms, and the CAN payload matches the XCP snapshot.
+
+CAN-ID 0x100 mindestens 1 s aufzeichnen und die Heartbeat-Messgroesse lesen. Bestanden, wenn DLC 1 ist, der Zaehler alle 100 ms modulo 256 inkrementiert und die CAN-Nutzlast zum XCP-Snapshot passt.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SRS010.
+
+Verifikationsmethode: Test. Parent: SRS010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS010
+- TYPE: Parent
+  VALUE: IRS004
+
+[REQUIREMENT]
+UID: TD205
+STATUS: Draft
+TITLE: DBC identifiers match IRS
+STATEMENT: >>>
+Inspect the generated DBC. Pass if it contains heartbeat 0x100 DLC 1, CRO 0x555, CRM/DTO 0x556, and the FlexCAN1 application frames, and if those identifiers match IRS003, IRS004, and IRS005.
+
+Die erzeugte DBC inspizieren. Bestanden, wenn sie Heartbeat 0x100 DLC 1, CRO 0x555, CRM/DTO 0x556 und die FlexCAN1-Anwendungsframes enthaelt und diese Identifier IRS003, IRS004 und IRS005 entsprechen.
+<<<
+COMMENT: >>>
+Verification method: inspection. Parent: IRS009.
+
+Verifikationsmethode: Inspektion. Parent: IRS009.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS009
+- TYPE: Parent
+  VALUE: SRS004
+
+[REQUIREMENT]
+UID: TD206
+STATUS: Draft
+TITLE: HEX image matches ELF
+STATEMENT: >>>
+Compare the Intel HEX image with the linked ELF loadable contents. Pass if the HEX represents the same flash image as the ELF.
+
+Das Intel-HEX-Abbild mit dem ladbaren Inhalt des gelinkten ELF vergleichen. Bestanden, wenn HEX dasselbe Flash-Abbild wie das ELF darstellt.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: IRS010.
+
+Verifikationsmethode: Test. Parent: IRS010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: IRS010
+- TYPE: Parent
+  VALUE: SRS004
+
+[REQUIREMENT]
+UID: TD207
+STATUS: Draft
+TITLE: Cross-rate calibration snapshot
+STATEMENT: >>>
+Write a calibration over XCP while rates are running. Pass if the new value is applied atomically at task release and readers do not observe a torn value.
+
+Eine Kalibrierung ueber XCP schreiben, waehrend die Raten laufen. Bestanden, wenn der neue Wert bei Task-Freigabe atomar angewendet wird und Leser keinen zerrissenen Wert beobachten.
+<<<
+COMMENT: >>>
+Verification method: test. Parent: SSS006.
+
+Verifikationsmethode: Test. Parent: SSS006.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS006
+
+[REQUIREMENT]
+UID: TD208
+STATUS: Draft
+TITLE: Timing reports present
+STATEMENT: >>>
+Read task_response_us, task_jitter_us, and task_deadline_miss over XCP while sweeping workload. Pass if the measurements update, overruns are counted, and high-priority rates meet the recorded deadline budget. BLOCKED until the jitter and deadline budgets are recorded.
+
+task_response_us, task_jitter_us und task_deadline_miss ueber XCP lesen, waehrend Workload variiert wird. Bestanden, wenn die Messgroessen aktualisiert werden, Ueberlaeufe gezaehlt werden und hochpriorisierte Raten das erfasste Deadline-Budget einhalten. BLOCKED, bis Jitter- und Deadline-Budgets erfasst sind.
+<<<
+COMMENT: >>>
+Verification method: test. Open parameter: jitter and deadline budgets. Parent: SRS013.
+
+Verifikationsmethode: Test. Offener Parameter: Jitter- und Deadline-Budgets. Parent: SRS013.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS013
+- TYPE: Parent
+  VALUE: IRS011
+- TYPE: Parent
+  VALUE: TP003
