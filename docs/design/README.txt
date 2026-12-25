@@ -1,0 +1,1 @@
+Open index.html in a browser. All figures and styles are local. pins.csv is a provisional connector allocation, not a verified wiring guide. Print from browser to PDF if desired. This archive contains design documentation, not firmware.
