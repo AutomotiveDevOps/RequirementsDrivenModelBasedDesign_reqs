@@ -1,0 +1,176 @@
+[DOCUMENT]
+TITLE: SDD001 DEVKIT-MPC5744P Software Design
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+This Software Design Description allocates each design function to a named block in third-party/simulink_DEVKIT-MPC5744P/devkit_MPC5744P_tlc. Pin numbers remain those of IRS001 until schematic verification.
+
+Diese Software Design Description ordnet jede Designfunktion einem benannten Block in third-party/simulink_DEVKIT-MPC5744P/devkit_MPC5744P_tlc zu. Pin-Nummern bleiben die aus IRS001, bis das Schematic verifiziert ist.
+<<<
+
+[[SECTION]]
+TITLE: Block allocation
+
+[REQUIREMENT]
+UID: SDD001
+STATUS: Draft
+TITLE: GPIO ADC PWM capture UART CAN RGB switch POT blocks
+STATEMENT: >>>
+The model shall allocate GPIO inputs to digital_input, GPIO outputs to digital_output, external ADC to adc_read, onboard POT to potentiometer, FlexPWM to flexpwm_output, capture to etimer_capture, UART to uart_transmit and uart_receive, FlexCAN1 to can_transmit and can_receive, RGB to rgb_led, switches to user_switch, XCP on CAN to xcp_can, watchdog to watchdog, reset cause to reset_cause, STM profiling to stm_counter, and PIT experiments to pit_counter.
+
+Das Modell muss GPIO-Eingaenge digital_input, GPIO-Ausgaenge digital_output, externen ADC adc_read, Onboard-POT potentiometer, FlexPWM flexpwm_output, Capture etimer_capture, UART uart_transmit und uart_receive, FlexCAN1 can_transmit und can_receive, RGB rgb_led, Schalter user_switch, XCP on CAN xcp_can, Watchdog watchdog, Reset-Ursache reset_cause, STM-Profiling stm_counter und PIT-Experimente pit_counter zuordnen.
+<<<
+RATIONALE: >>>
+SSS002 requires Path A library blocks. These block names exist in the TLC library.
+
+SSS002 fordert Path-A-Bibliotheksbloecke. Diese Blocknamen existieren in der TLC-Bibliothek.
+<<<
+COMMENT: >>>
+Verification: model inspection against the library browser names. Parent: SSS002.
+
+Verifikation: Modellinspektion gegen die Namen im Library Browser. Parent: SSS002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS002
+
+[REQUIREMENT]
+UID: SDD002
+STATUS: Draft
+TITLE: Compare outputs via eTimer PWM
+STATEMENT: >>>
+COMPARE0 and COMPARE1 shall be realized with library etimer_pwm blocks on PA7 and PA8 unless pin review finds a better library block that still meets SRS007.
+
+COMPARE0 und COMPARE1 muessen mit Bibliotheksbloecken etimer_pwm auf PA7 und PA8 realisiert werden, sofern das Pin-Review keinen besseren Bibliotheksblock findet, der SRS007 weiterhin erfuellt.
+<<<
+RATIONALE: >>>
+The library has etimer_pwm and etimer_capture and no dedicated compare block. Design defaults are 100 Hz and 200 Hz.
+
+Die Bibliothek hat etimer_pwm und etimer_capture und keinen eigenen Compare-Block. Design-Standardwerte sind 100 Hz und 200 Hz.
+<<<
+COMMENT: >>>
+Verification: model inspection and compare waveform test. Parent: SRS007.
+
+Verifikation: Modellinspektion und Compare-Wellenformtest. Parent: SRS007.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS007
+
+[REQUIREMENT]
+UID: SDD003
+STATUS: Draft
+TITLE: Trace GPIOs via digital_output
+STATEMENT: >>>
+TRACE_ADC, TRACE_CONTROL, TRACE_SLOW, and TRACE_XCP shall be driven with library digital_output blocks on PF4, PF5, PF6, and PF7, or with a documented HAL hook that still uses library GPIO. Modes shall be disabled, application, and scheduler as required by SSS013.
+
+TRACE_ADC, TRACE_CONTROL, TRACE_SLOW und TRACE_XCP muessen mit Bibliotheksbloecken digital_output auf PF4, PF5, PF6 und PF7 getrieben werden, oder mit einem dokumentierten HAL-Hook, der weiterhin Bibliotheks-GPIO verwendet. Die Modi muessen disabled, application und scheduler gemaess SSS013 sein.
+<<<
+RATIONALE: >>>
+The library has no dedicated trace block. digital_output can drive the four GPIOs.
+
+Die Bibliothek hat keinen eigenen Trace-Block. digital_output kann die vier GPIOs treiben.
+<<<
+COMMENT: >>>
+Verification: model inspection and trace capture. Parent: SSS013.
+
+Verifikation: Modellinspektion und Trace-Aufzeichnung. Parent: SSS013.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS013
+
+[REQUIREMENT]
+UID: SDD004
+STATUS: Draft
+TITLE: Rate and task mapping
+STATEMENT: >>>
+The 1 ms rate shall sample POT and external ADC. The 5 ms rate shall run the fast model. The 10 ms rate shall run RGB, GPIO, and PWM. Heartbeat shall run at 100 ms. The 20 ms rate shall run capture, compare, CAN1, and UART. The 100 ms rate shall run the slow model. The 1000 ms rate shall run timing and watchdog health. XCP CAN receive and protocol shall run in the library XCP service or an event task at the design priority intent above the ADC rate.
+
+Die 1-ms-Rate muss POT und externen ADC abtasten. Die 5-ms-Rate muss das schnelle Modell ausfuehren. Die 10-ms-Rate muss RGB, GPIO und PWM ausfuehren. Heartbeat muss bei 100 ms laufen. Die 20-ms-Rate muss Capture, Compare, CAN1 und UART ausfuehren. Die 100-ms-Rate muss das langsame Modell ausfuehren. Die 1000-ms-Rate muss Timing und Watchdog-Gesundheit ausfuehren. XCP-CAN-Empfang und Protokoll muessen im Bibliotheks-XCP-Dienst oder einer Ereignistask mit der Design-Prioritaetsabsicht oberhalb der ADC-Rate laufen.
+<<<
+RATIONALE: >>>
+SSS007 maps the design task table onto library rates.
+
+SSS007 bildet die Design-Task-Tabelle auf Bibliotheksraten ab.
+<<<
+COMMENT: >>>
+Verification: configuration inspection and scheduling capture. Parent: SSS007.
+
+Verifikation: Konfigurationsinspektion und Scheduling-Aufzeichnung. Parent: SSS007.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS007
+
+[REQUIREMENT]
+UID: SDD005
+STATUS: Draft
+TITLE: XCP object allocation
+STATEMENT: >>>
+Measurements in IRS011 and calibrations in IRS012 shall be allocated as exported XCP objects. Heartbeat shall be both a CAN payload and an XCP measurement. rgb_mode shall select RGB behavior in SDD004 control rate.
+
+Messgroessen in IRS011 und Kalibrierungen in IRS012 muessen als exportierte XCP-Objekte zugeordnet werden. Heartbeat muss sowohl CAN-Nutzlast als auch XCP-Messgroesse sein. rgb_mode muss das RGB-Verhalten in der Control-Rate von SDD004 waehlen.
+<<<
+RATIONALE: >>>
+SSS010 and IRS011/IRS012.
+
+SSS010 und IRS011/IRS012.
+<<<
+COMMENT: >>>
+Verification: A2L object list versus IRS. Parent: SSS010.
+
+Verifikation: A2L-Objektliste gegen IRS. Parent: SSS010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS010
+
+[REQUIREMENT]
+UID: SDD006
+STATUS: Draft
+TITLE: System target and runtime selection
+STATEMENT: >>>
+The model shall select system target devkit_MPC5744P_tlc and runtime FreeRTOS. BareMetal and Trampoline runtimes shall not be used for this item. Path B coder target shall not be selected.
+
+Das Modell muss das System Target devkit_MPC5744P_tlc und die Laufzeit FreeRTOS waehlen. BareMetal- und Trampoline-Laufzeiten duerfen fuer dieses Item nicht verwendet werden. Das Path-B-Coder-Target darf nicht gewaehlt werden.
+<<<
+RATIONALE: >>>
+SRS001 and SRS002.
+
+SRS001 und SRS002.
+<<<
+COMMENT: >>>
+Verification: model configuration inspection. Parent: SRS002.
+
+Verifikation: Inspektion der Modellkonfiguration. Parent: SRS002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SRS002
+
+[REQUIREMENT]
+UID: SDD007
+STATUS: Draft
+TITLE: Deliverable generation path
+STATEMENT: >>>
+The design shall produce ELF by LLVM link, HEX by objcopy of that ELF, A2L from ELF/map symbols, and DBC from the CAN map that includes IRS003, IRS004, and IRS005.
+
+Das Design muss ELF durch LLVM-Link, HEX durch objcopy dieses ELF, A2L aus ELF/Map-Symbolen und DBC aus der CAN-Abbildung erzeugen, die IRS003, IRS004 und IRS005 enthaelt.
+<<<
+RATIONALE: >>>
+SSS010 and IRS008 through IRS010.
+
+SSS010 und IRS008 bis IRS010.
+<<<
+COMMENT: >>>
+Verification: build artifact inspection. Parent: SSS010.
+
+Verifikation: Inspektion der Build-Artefakte. Parent: SSS010.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: SSS010
+
+[/SECTION]
