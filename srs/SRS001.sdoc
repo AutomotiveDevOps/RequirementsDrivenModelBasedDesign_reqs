@@ -1,0 +1,467 @@
+[DOCUMENT]
+TITLE: SRS001 DEVKIT-MPC5744P System Requirements
+VERSION: 0.1
+
+[TEXT]
+STATEMENT: >>>
+This System Requirements Specification allocates OCD001 item statements to verifiable system requirements. Design IDs from docs/design/index.html Rev 0.2 are recorded as source tags. Quantitative timing and ADC tolerances remain open parameters until clock and ADC data are recorded.
+
+Diese System Requirements Specification ordnet die Item-Aussagen aus OCD001 pruefbaren Systemanforderungen zu. Design-IDs aus docs/design/index.html Rev 0.2 sind als Quellkennzeichen festgehalten. Quantitative Timing- und ADC-Toleranzen bleiben offene Parameter, bis Takt- und ADC-Daten erfasst sind.
+<<<
+
+[[SECTION]]
+TITLE: Architecture and toolchain
+
+[REQUIREMENT]
+UID: SRS001
+STATUS: Draft
+TITLE: FreeRTOS on one e200 core
+STATEMENT: >>>
+The application shall use FreeRTOS on a single logical e200 execution core.
+
+Die Anwendung muss FreeRTOS auf einem einzelnen logischen e200-Ausfuehrungskern verwenden.
+<<<
+RATIONALE: >>>
+Design ARCH-001. Concurrent I/O and XCP need a scheduled runtime on one core.
+
+Design ARCH-001. Gleichzeitige Ein-/Ausgabe und XCP brauchen eine geplante Laufzeit auf einem Kern.
+<<<
+COMMENT: >>>
+Source tag: ARCH-001. Verification: inspect configuration and target boot. Parent: OCD001.
+
+Quellkennzeichen: ARCH-001. Verifikation: Konfiguration und Ziel-Boot inspizieren. Parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[REQUIREMENT]
+UID: SRS002
+STATUS: Draft
+TITLE: Path A S-Function and TLC backend
+STATEMENT: >>>
+The Simulink backend shall use C MEX S-Functions and TLC from library devkit_MPC5744P_tlc with the GRT-derived system target devkit_MPC5744P_tlc.tlc. MATLAB System Object and OOP Target Framework backends shall not be used. Embedded Coder ERT and Simulink PIL shall not be required.
+
+Das Simulink-Backend muss C-MEX-S-Functions und TLC aus der Bibliothek devkit_MPC5744P_tlc mit dem GRT-abgeleiteten System Target devkit_MPC5744P_tlc.tlc verwenden. MATLAB-System-Object- und OOP-Target-Framework-Backends duerfen nicht verwendet werden. Embedded Coder ERT und Simulink PIL duerfen nicht gefordert werden.
+<<<
+RATIONALE: >>>
+Design ARCH-002 required TLC and forbade System Objects. The referenced library target is GRT, and ERT/PIL were dropped from that library. Hybrid decision: keep TLC, accept GRT.
+
+Design ARCH-002 forderte TLC und verbot System Objects. Das referenzierte Bibliotheks-Target ist GRT, und ERT/PIL wurden aus dieser Bibliothek entfernt. Hybrid-Entscheidung: TLC behalten, GRT akzeptieren.
+<<<
+COMMENT: >>>
+Source tag: ARCH-002, derived GRT. Verification: inspect block library and generated source. Parent: OCD007.
+
+Quellkennzeichen: ARCH-002, abgeleitetes GRT. Verifikation: Blockbibliothek und erzeugten Quellcode inspizieren. Parent: OCD007.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD007
+
+[REQUIREMENT]
+UID: SRS003
+STATUS: Draft
+TITLE: Makefile LLVM OpenSDA build
+STATEMENT: >>>
+The build shall use a Makefile, LLVM PowerPC e200 EABI, and OpenSDA. The build shall not depend on Eclipse.
+
+Der Build muss ein Makefile, LLVM PowerPC e200 EABI und OpenSDA verwenden. Der Build darf nicht von Eclipse abhaengen.
+<<<
+RATIONALE: >>>
+Design ARCH-003.
+
+Design ARCH-003.
+<<<
+COMMENT: >>>
+Source tag: ARCH-003. Verification: clean build and flash. Parent: OCD006.
+
+Quellkennzeichen: ARCH-003. Verifikation: sauberer Build und Flash. Parent: OCD006.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD006
+
+[REQUIREMENT]
+UID: SRS004
+STATUS: Draft
+TITLE: Four build deliverables
+STATEMENT: >>>
+Each accepted build shall produce matching .elf, .hex, .a2l, and .dbc artifacts with the same model base name.
+
+Jeder akzeptierte Build muss zusammengehoerige Artefakte .elf, .hex, .a2l und .dbc mit demselben Modell-Basisnamen erzeugen.
+<<<
+RATIONALE: >>>
+OCD006. HEX is the flash image of the ELF. A2L addresses shall match the ELF. DBC shall match the CAN map.
+
+OCD006. HEX ist das Flash-Abbild des ELF. A2L-Adressen muessen zum ELF passen. DBC muss zur CAN-Abbildung passen.
+<<<
+COMMENT: >>>
+Verification: TD004. Parent: OCD006.
+
+Verifikation: TD004. Parent: OCD006.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD006
+
+[/SECTION]
+
+[[SECTION]]
+TITLE: Input and output
+
+[REQUIREMENT]
+UID: SRS005
+STATUS: Draft
+TITLE: J connector routing without mux conflicts
+STATEMENT: >>>
+All external I/O shall be routed to verified Rev E J connector pins without mux conflicts. The allocation in docs/design/pins.csv is provisional until schematic and quick-start verification.
+
+Alle externe Ein-/Ausgabe muss auf verifizierte Rev-E-J-Steckerpins ohne Mux-Konflikte gelegt werden. Die Belegung in docs/design/pins.csv ist vorlaeufig, bis Schematic und Quick-Start verifiziert sind.
+<<<
+RATIONALE: >>>
+Design IO-001. The design states that no pinout is certified.
+
+Design IO-001. Das Design stellt fest, dass keine Pinbelegung zertifiziert ist.
+<<<
+COMMENT: >>>
+Source tag: IO-001. Verification: schematic review and continuity test. Parent: OCD002.
+
+Quellkennzeichen: IO-001. Verifikation: Schematic-Review und Durchgangstest. Parent: OCD002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD002
+
+[REQUIREMENT]
+UID: SRS006
+STATUS: Draft
+TITLE: Four calibrated FlexPWM outputs
+STATEMENT: >>>
+Four independent FlexPWM outputs shall support calibrated frequency and duty cycle. Default frequencies shall be 1000 Hz, 2000 Hz, 3000 Hz, and 4000 Hz.
+
+Vier unabhaengige FlexPWM-Ausgaenge muessen kalibrierte Frequenz und Tastgrad unterstuetzen. Die Standardfrequenzen muessen 1000 Hz, 2000 Hz, 3000 Hz und 4000 Hz sein.
+<<<
+RATIONALE: >>>
+Design IO-002 and connector defaults.
+
+Design IO-002 und Stecker-Standardwerte.
+<<<
+COMMENT: >>>
+Source tag: IO-002. Verification: logic analyzer. Numeric error budget is an open parameter. Parent: OCD002.
+
+Quellkennzeichen: IO-002. Verifikation: Logikanalysator. Das numerische Fehlerbudget ist ein offener Parameter. Parent: OCD002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD002
+
+[REQUIREMENT]
+UID: SRS007
+STATUS: Draft
+TITLE: GPIO ADC capture and compare exercised
+STATEMENT: >>>
+Four GPIO inputs, four GPIO outputs, two external ADC inputs, two capture inputs, and two compare outputs shall be exercised.
+
+Vier GPIO-Eingaenge, vier GPIO-Ausgaenge, zwei externe ADC-Eingaenge, zwei Capture-Eingaenge und zwei Compare-Ausgaenge muessen ausgeuebt werden.
+<<<
+RATIONALE: >>>
+Design IO-003.
+
+Design IO-003.
+<<<
+COMMENT: >>>
+Source tag: IO-003. Verification: loopback and signal generator. Parent: OCD002.
+
+Quellkennzeichen: IO-003. Verifikation: Loopback und Signalgenerator. Parent: OCD002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD002
+
+[REQUIREMENT]
+UID: SRS008
+STATUS: Draft
+TITLE: FlexCAN1 and UART transmit and receive
+STATEMENT: >>>
+FlexCAN1 and LINFlexD UART shall support transmit and receive.
+
+FlexCAN1 und LINFlexD UART muessen Senden und Empfangen unterstuetzen.
+<<<
+RATIONALE: >>>
+Design IO-004.
+
+Design IO-004.
+<<<
+COMMENT: >>>
+Source tag: IO-004. Verification: external interface test. Parent: OCD002.
+
+Quellkennzeichen: IO-004. Verifikation: externer Schnittstellentest. Parent: OCD002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD002
+
+[/SECTION]
+
+[[SECTION]]
+TITLE: XCP and CAN
+
+[REQUIREMENT]
+UID: SRS009
+STATUS: Draft
+TITLE: XCP on FlexCAN0
+STATEMENT: >>>
+FlexCAN0 shall implement XCP at 500 kbit/s with CRO 0x555 and CRM 0x556. Identifiers shall be classical 11-bit CAN identifiers.
+
+FlexCAN0 muss XCP mit 500 kbit/s sowie CRO 0x555 und CRM 0x556 implementieren. Die Identifier muessen klassische 11-Bit-CAN-Identifier sein.
+<<<
+RATIONALE: >>>
+Design XCP-001. Library examples that use other CRO/DTO values shall not override this item.
+
+Design XCP-001. Bibliotheksbeispiele mit anderen CRO/DTO-Werten duerfen dieses Item nicht ueberschreiben.
+<<<
+COMMENT: >>>
+Source tag: XCP-001. Verification: host protocol test. Parent: OCD005.
+
+Quellkennzeichen: XCP-001. Verifikation: Host-Protokolltest. Parent: OCD005.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD005
+
+[REQUIREMENT]
+UID: SRS010
+STATUS: Draft
+TITLE: Heartbeat measurement and CAN frame
+STATEMENT: >>>
+A uint8 heartbeat shall increment modulo 256 every 100 ms and transmit on CAN ID 0x100 with DLC 1. The heartbeat shall be an XCP measurement. The transmitted counter shall be the same snapshot published to XCP.
+
+Ein uint8-Heartbeat muss alle 100 ms modulo 256 inkrementieren und auf CAN-ID 0x100 mit DLC 1 senden. Der Heartbeat muss eine XCP-Messgroesse sein. Der gesendete Zaehler muss derselbe Snapshot sein, der an XCP veroeffentlicht wird.
+<<<
+RATIONALE: >>>
+Design XCP-002 and section 7.
+
+Design XCP-002 und Abschnitt 7.
+<<<
+COMMENT: >>>
+Source tag: XCP-002. Verification: CAN capture and XCP comparison. Parent: OCD005.
+
+Quellkennzeichen: XCP-002. Verifikation: CAN-Aufzeichnung und XCP-Vergleich. Parent: OCD005.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD005
+
+[REQUIREMENT]
+UID: SRS011
+STATUS: Draft
+TITLE: Calibration range checks and A2L addresses
+STATEMENT: >>>
+All calibration parameters shall be range checked. Measurements shall be read-only. A2L addresses shall match the linked ELF.
+
+Alle Kalibrierparameter muessen auf den Bereich geprueft werden. Messgroessen muessen nur lesbar sein. A2L-Adressen muessen zum gelinkten ELF passen.
+<<<
+RATIONALE: >>>
+Design XCP-003.
+
+Design XCP-003.
+<<<
+COMMENT: >>>
+Source tag: XCP-003. Verification: boundary and A2L tests. Parent: OCD005.
+
+Quellkennzeichen: XCP-003. Verifikation: Grenz- und A2L-Tests. Parent: OCD005.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD005
+
+[REQUIREMENT]
+UID: SRS012
+STATUS: Draft
+TITLE: Polling and event-synchronous DAQ
+STATEMENT: >>>
+XCP shall support polling and event-synchronous DAQ with bounded bus utilization. Event channels shall exist at 1 ms, 10 ms, 100 ms, and 1000 ms. Fast channels may require decimation. Heartbeat bandwidth shall be reserved.
+
+XCP muss Polling und ereignissynchrones DAQ mit begrenzter Busauslastung unterstuetzen. Ereigniskanale muessen bei 1 ms, 10 ms, 100 ms und 1000 ms existieren. Schnelle Kanaele koennen Dezimierung erfordern. Heartbeat-Bandbreite muss reserviert werden.
+<<<
+RATIONALE: >>>
+Design XCP-004 and section 7.
+
+Design XCP-004 und Abschnitt 7.
+<<<
+COMMENT: >>>
+Source tag: XCP-004. Verification: DAQ capture. Parent: OCD005.
+
+Quellkennzeichen: XCP-004. Verifikation: DAQ-Aufzeichnung. Parent: OCD005.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD005
+
+[/SECTION]
+
+[[SECTION]]
+TITLE: Real-time behavior algorithms and safety
+
+[REQUIREMENT]
+UID: SRS013
+STATUS: Draft
+TITLE: Absolute periodic timing reports
+STATEMENT: >>>
+Periodic tasks shall use absolute release timing and report response time, jitter, and deadline misses. The deadline of a periodic task shall be the next release. Overruns shall be recorded without uncontrolled catch-up.
+
+Periodische Tasks muessen absolute Freigabezeit verwenden und Antwortzeit, Jitter und Deadline-Verletzungen melden. Die Deadline einer periodischen Task muss die naechste Freigabe sein. Ueberlaeufe muessen ohne unkontrolliertes Aufholen erfasst werden.
+<<<
+RATIONALE: >>>
+Design RT-001 and section 5.
+
+Design RT-001 und Abschnitt 5.
+<<<
+COMMENT: >>>
+Source tag: RT-001. Verification: timing capture. Jitter budget is an open parameter. Parent: OCD001.
+
+Quellkennzeichen: RT-001. Verifikation: Timing-Aufzeichnung. Das Jitter-Budget ist ein offener Parameter. Parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[REQUIREMENT]
+UID: SRS014
+STATUS: Draft
+TITLE: Four trace GPIO modes
+STATEMENT: >>>
+Four trace GPIOs shall support disabled, application, and scheduler tracing modes. TRACE_ADC, TRACE_CONTROL, TRACE_SLOW, and TRACE_XCP shall map to the provisional pins J6-01 through J6-04.
+
+Vier Trace-GPIOs muessen die Modi disabled, application und scheduler unterstuetzen. TRACE_ADC, TRACE_CONTROL, TRACE_SLOW und TRACE_XCP muessen auf die vorlaeufigen Pins J6-01 bis J6-04 gelegt werden.
+<<<
+RATIONALE: >>>
+Design RT-002 and section 6.
+
+Design RT-002 und Abschnitt 6.
+<<<
+COMMENT: >>>
+Source tag: RT-002. Verification: preemption test. Parent: OCD002.
+
+Quellkennzeichen: RT-002. Verifikation: Preemption-Test. Parent: OCD002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD002
+
+[REQUIREMENT]
+UID: SRS015
+STATUS: Draft
+TITLE: POT-driven algorithms and workload
+STATEMENT: >>>
+POT-driven generated algorithms shall execute at defined rates and expose workload calibration. Target acceptance shall require TLC-generated model code.
+
+POT-gesteuerte generierte Algorithmen muessen mit definierten Raten laufen und eine Workload-Kalibrierung bereitstellen. Die Zielabnahme muss TLC-erzeugten Modellcode verlangen.
+<<<
+RATIONALE: >>>
+Design ALG-001 and section 8.
+
+Design ALG-001 und Abschnitt 8.
+<<<
+COMMENT: >>>
+Source tag: ALG-001. Verification: host simulation, generated-code host checks, and target test. Parent: OCD001.
+
+Quellkennzeichen: ALG-001. Verifikation: Host-Simulation, Host-Pruefungen des erzeugten Codes und Zieltest. Parent: OCD001.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD001
+
+[REQUIREMENT]
+UID: SRS016
+STATUS: Draft
+TITLE: RGB modes and switch selection
+STATEMENT: >>>
+RGB shall support XCP, POT, and heartbeat modes with debounced switch selection. SW1 shall cycle modes. SW2 shall return to XCP mode.
+
+RGB muss die Modi XCP, POT und Heartbeat mit entprellter Schalterauswahl unterstuetzen. SW1 muss die Modi weiterschalten. SW2 muss in den XCP-Modus zurueckkehren.
+<<<
+RATIONALE: >>>
+Design RGB-001 and section 8. LED polarity and switch pads remain open issues.
+
+Design RGB-001 und Abschnitt 8. LED-Polaritaet und Schalterpads bleiben offene Punkte.
+<<<
+COMMENT: >>>
+Source tag: RGB-001. Verification: functional test after pad and polarity confirmation. Parent: OCD002.
+
+Quellkennzeichen: RGB-001. Verifikation: Funktionstest nach Bestaetigung von Pad und Polaritaet. Parent: OCD002.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD002
+
+[REQUIREMENT]
+UID: SRS017
+STATUS: Draft
+TITLE: Safe outputs and supervised watchdog
+STATEMENT: >>>
+Outputs shall initialize to safe inactive states. The watchdog shall be serviced only when supervised tasks are healthy. Watchdog timeout remains an open parameter until confirmed.
+
+Ausgaenge muessen in sichere inaktive Zustaende initialisiert werden. Der Watchdog darf nur bedient werden, wenn ueberwachte Tasks gesund sind. Das Watchdog-Timeout bleibt ein offener Parameter, bis es bestaetigt ist.
+<<<
+RATIONALE: >>>
+Design SAFE-001. QM still requires a defined safe inactive output state for bring-up.
+
+Design SAFE-001. QM verlangt fuer Bring-up weiterhin einen definierten sicheren inaktiven Ausgangszustand.
+<<<
+COMMENT: >>>
+Source tag: SAFE-001. Verification: startup and timeout test. Parent: OCD004.
+
+Quellkennzeichen: SAFE-001. Verifikation: Start- und Timeout-Test. Parent: OCD004.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD004
+
+[REQUIREMENT]
+UID: SRS018
+STATUS: Draft
+TITLE: QM V-model verification
+STATEMENT: >>>
+Verification shall follow the V-model: host and unit checks, integration checks, target bring-up, and deliverable acceptance. Each system requirement shall have at least one test description.
+
+Die Verifikation muss dem V-Modell folgen: Host- und Unit-Pruefungen, Integrationspruefungen, Ziel-Bring-up und Liefergegenstand-Abnahme. Jede Systemanforderung muss mindestens eine Testbeschreibung haben.
+<<<
+RATIONALE: >>>
+The user required V-model and ISO 26262 design of the requirement set at QM.
+
+Der Benutzer forderte V-Modell und ISO-26262-Auslegung des Anforderungssatzes bei QM.
+<<<
+COMMENT: >>>
+Verification: inspection of TP001 and TD001 through TD004. Parent: OCD004.
+
+Verifikation: Inspektion von TP001 und TD001 bis TD004. Parent: OCD004.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD004
+
+[REQUIREMENT]
+UID: SRS019
+STATUS: Draft
+TITLE: Excluded peripherals remain unused
+STATEMENT: >>>
+The application model shall not instantiate library blocks for SPI, eDMA, SENT, LIN, I2C, DMAMUX, destructive flash, or fault injection.
+
+Das Anwendungsmodell darf keine Bibliotheksbloecke fuer SPI, eDMA, SENT, LIN, I2C, DMAMUX, zerstoerendes Flash oder Fehlerinjektion instanziieren.
+<<<
+RATIONALE: >>>
+OCD003. The TLC library contains extra blocks that this item shall not use.
+
+OCD003. Die TLC-Bibliothek enthaelt zusaetzliche Bloecke, die dieses Item nicht verwenden darf.
+<<<
+COMMENT: >>>
+Verification: inspection of the model. Parent: OCD003.
+
+Verifikation: Inspektion des Modells. Parent: OCD003.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: OCD003
+
+[/SECTION]
